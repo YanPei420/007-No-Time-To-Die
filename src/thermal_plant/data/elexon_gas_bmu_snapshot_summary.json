@@ -1,0 +1,35 @@
+{
+  "snapshot_at_utc": "2025-01-14T09:30:00Z",
+  "reference_fuel_labels_retrieved_at_utc": "2026-12-09T23:12:32Z",
+  "source_urls": {
+    "rates": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates/all?settlementDate=2025-01-14&settlementPeriod=20",
+    "dynamic": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/all?settlementDate=2025-01-14&settlementPeriod=20",
+    "mel": "https://data.elexon.co.uk/bmrs/api/v1/datasets/MELS?from=2025-01-14T09%3A00Z&to=2025-01-14T09%3A30Z"
+  },
+  "source_response_row_counts": {
+    "rates": 2016,
+    "dynamic": 5161,
+    "mel": 4447
+  },
+  "coverage": {
+    "CCGT": {
+      "reference_units": 60,
+      "mel_present": 58,
+      "sel_present": 59,
+      "rure_present": 57,
+      "rdre_present": 54,
+      "all_core_present": 49,
+      "usable_with_positive_mel": 45
+    },
+    "OCGT": {
+      "reference_units": 30,
+      "mel_present": 26,
+      "sel_present": 23,
+      "rure_present": 26,
+      "rdre_present": 20,
+      "all_core_present": 20,
+      "usable_with_positive_mel": 18
+    }
+  },
+  "caution": "2026 reference BMU fuel labels are used to select a 2025 technical snapshot; this is not a complete 2025 BMU census or a station-to-unit crosswalk."
+}

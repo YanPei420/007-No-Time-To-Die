@@ -1,0 +1,9 @@
+{
+  "active_periods": 9064,
+  "active_mae_gw": 1.335,
+  "active_rmse_gw": 1.844,
+  "active_bias_gw": -0.359,
+  "active_overprediction_gt_2gw_fraction": 0.0788,
+  "daily_energy_mae_gwh": 15.119,
+  "worst_mae_month": 4
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "path": "raw/neso/historic-demand-data/demanddata_2023.csv",
+    "url": "https://api.neso.energy/dataset/8f2fe0af-871c-488d-8bad-960426f24601/resource/bf5ab335-9b40-4ea4-b93a-ab4af7bce003/download/demanddata_2023.csv",
+    "source": "historic-demand-data",
+    "description": "Historic Demand Data 2023"
+  },
+  {
+    "path": "raw/neso/historic-demand-data/demanddata_2024.csv",
+    "url": "https://api.neso.energy/dataset/8f2fe0af-871c-488d-8bad-960426f24601/resource/f6d02c0f-957b-48cb-82ee-09003f2ba759/download/demanddata_2024.csv",
+    "source": "historic-demand-data",
+    "description": "Historic Demand Data 2024"
+  },
+  {
+    "path": "raw/neso/historic-demand-data/demanddata_2025.csv",
+    "url": "https://api.neso.energy/dataset/8f2fe0af-871c-488d-8bad-960426f24601/resource/b2bde559-3455-4021-b179-dfe60c0337b0/download/demanddata_2025.csv",
+    "source": "historic-demand-data",
+    "description": "Historic Demand Data 2025"
+  },
+  {
+    "path": "raw/neso/day-ahead-half-hourly-demand-forecast-performance/1b-incentive.csv",
+    "url": "https://api.neso.energy/dataset/5281b494-5566-42dd-bf1a-9ce38642fabf/resource/08e41551-80f8-4e28-a416-ea473a695db9/download/1b-incentive.csv",
+    "source": "day-ahead-half-hourly-demand-forecast-performance",
+    "description": "Day Ahead Half Hourly Demand Forecast Performance"
+  },
+  {
+    "path": "raw/neso/transmission-entry-capacity-tec-register/tec-register-07-december-2026.csv",
+    "url": "https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-07-december-2026.csv",
+    "source": "transmission-entry-capacity-tec-register",
+    "description": "TEC Register"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/component_20261209.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/790f5fa0-f8eb-4d82-b98d-0d34d3e404e8/download/component_20261209.csv",
+    "source": "capacity-market-register",
+    "description": "Components"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/cmu_20261209.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/25a5fa2e-873d-41c5-8aaf-fbc2b06d79e6/download/cmu_20261209.csv",
+    "source": "capacity-market-register",
+    "description": "Capacity Market Unit (CMU)"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/component_changes_20260715.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/015453e0-c73c-416a-901d-623f914c8e70/download/component_changes_20260715.csv",
+    "source": "capacity-market-register",
+    "description": "Component History - Pre Aggregation"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/cmu_changes_20261209.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/cd034839-73e7-4c37-b4e5-6ebea25627d8/download/cmu_changes_20261209.csv",
+    "source": "capacity-market-register",
+    "description": "Capacity Market Unit (CMU) History"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/capacity-market-de-rating-factors.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/d94ff98d-39ba-40d6-9672-7433de0631ac/download/capacity-market-de-rating-factors.csv",
+    "source": "capacity-market-register",
+    "description": "Capacity Market De-Rating Factors"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/capacity-market-auction-static-data.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/784fa703-1460-42cd-a8bb-fba4dcabac8d/download/capacity-market-auction-static-data.csv",
+    "source": "capacity-market-register",
+    "description": "Capacity Market Auction Static Data"
+  },
+  {
+    "path": "raw/neso/capacity-market-register/component_changes_20261209.csv",
+    "url": "https://api.neso.energy/dataset/0b3ab475-5622-4465-8825-9d35d03bb28b/resource/62bca39c-d4f0-4cd6-b2ff-8ef42dca7f23/download/component_changes_20261209.csv",
+    "source": "capacity-market-register",
+    "description": "Component History"
+  },
+  {
+    "path": "raw/neso/interconnector-register/interconnector-register-07-december-2026.csv",
+    "url": "https://api.neso.energy/dataset/a7cca714-9dbb-42b1-99c8-4bc7211605a8/resource/64f7908f-f787-4977-93e1-5342a5f1357f/download/interconnector-register-07-december-2026.csv",
+    "source": "interconnector-register",
+    "description": "Interconnector Register"
+  },
+  {
+    "path": "raw/neso/embedded-register/embedded-register-07-december-2026.csv",
+    "url": "https://api.neso.energy/dataset/4b0e109c-aa23-45ac-86c1-0bda557d1aab/resource/68b6f3a1-e1bf-403b-9062-0269fc758d77/download/embedded-register-07-december-2026.csv",
+    "source": "embedded-register",
+    "description": "Embedded Register"
+  },
+  {
+    "path": "raw/neso/historic-generation-mix/df_fuel_ckan.csv",
+    "url": "https://api.neso.energy/dataset/88313ae5-94e4-4ddc-a790-593554d8c6b9/resource/f93d1835-75bc-43e5-84ad-12472b180a98/download/df_fuel_ckan.csv",
+    "source": "historic-generation-mix",
+    "description": "Historic GB Generation Mix"
+  },
+  {
+    "path": "raw/reference/elexon_bm_units_snapshot.json",
+    "url": "https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all",
+    "description": "Current BM unit reference; not a historical inventory"
+  },
+  {
+    "path": "raw/reference/repd_q3_2026.csv",
+    "url": "https://assets.publishing.service.gov.uk/media/6af42ff0a4004bdbe54e54a5/REPD_Publication_Q3_2026.csv",
+    "description": "Current UK REPD snapshot; GB filtering needed"
+  },
+  {
+    "path": "raw/reference/neso_electricity_capacity_report_2025.pdf",
+    "url": "https://www.neso.energy/document/361056/download",
+    "description": "2025 Electricity Capacity Report"
+  },
+  {
+    "path": "raw/reference/panel_technical_experts_2025.pdf",
+    "url": "https://assets.publishing.service.gov.uk/media/68762902a8d0255f9fe28e94/2025-panel-of-technical-experts-report-on-neso-ecr.pdf",
+    "description": "2025 Panel of Technical Experts"
+  }
+]

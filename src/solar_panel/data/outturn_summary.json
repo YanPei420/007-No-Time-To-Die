@@ -1,0 +1,49 @@
+{
+  "description": "NESO estimated embedded GB solar PV outturn, not panel-level metering",
+  "source": "https://www.neso.energy/data-portal/historic-demand-data",
+  "time_key": "UK settlement date and period; 46/50 periods on clock-change days",
+  "by_year": {
+    "2023": {
+      "periods": 17520,
+      "days": 365,
+      "energy_gwh": 13445.029,
+      "max_output_mw": 11116.0,
+      "capacity_mw_min": 15037.0,
+      "capacity_mw_max": 16793.0,
+      "mean_capacity_factor": 0.09697,
+      "settlement_periods_per_day": {
+        "46": 1,
+        "48": 363,
+        "50": 1
+      }
+    },
+    "2024": {
+      "periods": 17568,
+      "days": 366,
+      "energy_gwh": 13950.472,
+      "max_output_mw": 11498.0,
+      "capacity_mw_min": 16793.0,
+      "capacity_mw_max": 18720.0,
+      "mean_capacity_factor": 0.0896,
+      "settlement_periods_per_day": {
+        "46": 1,
+        "48": 364,
+        "50": 1
+      }
+    },
+    "2025": {
+      "periods": 17520,
+      "days": 365,
+      "energy_gwh": 18660.748,
+      "max_output_mw": 14046.0,
+      "capacity_mw_min": 19270.0,
+      "capacity_mw_max": 22126.0,
+      "mean_capacity_factor": 0.10266,
+      "settlement_periods_per_day": {
+        "46": 1,
+        "48": 363,
+        "50": 1
+      }
+    }
+  }
+}

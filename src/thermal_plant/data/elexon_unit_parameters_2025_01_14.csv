@@ -1,0 +1,5 @@
+bm_unit,model_class,station_name,dukes_2025_station_installed_mw,bm_reference_2026_generation_capacity_mw,mel_2025_01_14_0930_mw,sel_mw,rure_conservative_mw_per_min,rdre_conservative_mw_per_min,minimum_zero_min,minimum_nonzero_min,notice_from_zero_min,rure_declared_at,rdre_declared_at,sel_declared_at,mel_notification_time
+T_CARR-1,CCGT,Carrington Power,884.0,470.000,443,176,15.7,16.4,240,360,55,2025-01-14T05:40:00Z,2021-05-15T20:24:00Z,2024-06-12T14:13:00Z,2025-01-14T07:34:52Z
+T_CARR-2,CCGT,Carrington Power,884.0,470.000,438,176,15.7,16.4,240,360,55,2025-01-14T05:37:00Z,2020-09-26T01:49:00Z,2024-08-13T09:50:00Z,2025-01-14T06:55:39Z
+E_BURGH-1,OCGT,Burghfield,50.0,48.000,45,35,6.5,7.5,60,120,13,2022-06-30T10:42:00Z,2022-06-30T10:42:00Z,2024-07-04T15:40:00Z,2025-01-12T00:36:32Z
+E_CHICK-1,OCGT,Chickerell,50.0,48.000,45,35,6.5,7.5,60,120,13,2019-10-14T09:28:00Z,2022-06-30T10:45:00Z,2024-09-11T15:49:00Z,2025-01-12T01:07:07Z

@@ -1,0 +1,7 @@
+# Downloaded source data and API probes stay in the local workspace.
+/data/gb/raw/
+/data/gb/metadata/
+
+# Python bytecode is generated locally.
+__pycache__/
+*.pyc

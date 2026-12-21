@@ -1,0 +1,12 @@
+{
+  "model": "capacity \u00d7 seasonal smooth shape \u00d7 random daily amplitude",
+  "training_years": [
+    2023,
+    2024
+  ],
+  "validation_year": 2025,
+  "complete_training_days": 726,
+  "final_parameter_days": 1089,
+  "monthly_mean_absolute_energy_difference_gwh": 6.415,
+  "interpretation": "Distribution check, not same-day forecast accuracy"
+}

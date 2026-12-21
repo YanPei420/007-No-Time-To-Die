@@ -1,0 +1,248 @@
+inventory_year,station_id,station_name,company,model_class,dukes_technology,primary_fuel,installed_capacity_mw,country,region,grid_connection_type
+2023,,Severn Power Ltd,Calon Energy,CCGT,CCGT,Natural Gas,850.0,England,0,LV
+2023,,Seabank Power Ltd,Co-owned by SSE Group and Cheung Kong Infrastructure Ltd,CCGT,CCGT,Natural Gas,1234.0,England,South West,HV
+2023,,Saltend Power Station,Energy Capital Partners,CCGT,CCGT,Natural Gas,1200.0,England,Yorkshire and the Humber,HV
+2023,,Indian Queens Power Ltd,Energy Capital Partners,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South West,HV
+2023,,EP SHB LTD,EPUKi,CCGT,CCGT,Natural Gas,1365.0,England,Yorkshire and the Humber,HV
+2023,,EP Langage Ltd,EPUKi,CCGT,CCGT,Natural Gas,905.0,England,South West,HV
+2023,,Corby Power Station,ESB,CCGT,CCGT,Natural Gas,407.0,England,East Midlands,HV
+2023,,Carrington Power,ESB,CCGT,CCGT,Natural Gas,910.0,England,North West,HV
+2023,,Rocksavage Power Company Ltd,Intergen,CCGT,CCGT,Natural Gas,810.0,England,North West,HV
+2023,,Coryton Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,800.0,England,South East,HV
+2023,,Spalding Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,950.0,England,East Midlands,HV
+2023,,Spalding Expansion OCGT,Intergen,CCGT,CCGT,Natural Gas,300.0,England,East Midlands,
+2023,,Marchwood Power,Marchwood Power,CCGT,CCGT,Natural Gas,898.0,England,South East,HV
+2023,,Fellside CHP,Part of PX Group,CCGT,CCGT,Natural Gas,105.0,England,North West,HV
+2023,,Peterborough Power Station,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,245.0,England,East of England,HV
+2023,,Croydon,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,London,
+2023,,Derby,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,East Midlands,
+2023,,Exeter,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,
+2023,,Heartlands,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,100.0,England,West Midlands,
+2023,,Peterborough Power Station PPL2 Gas Engines,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,49.0,England,East Midlands,
+2023,,Thornhill,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,
+2023,,Viking,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,North East,
+2023,,Little Barford,RWE Npower,CCGT,CCGT,Natural Gas,723.0,England,East of England,HV
+2023,,Kings Lynn,RWE Npower,CCGT,CCGT,Natural Gas,395.0,England,East of England,LV
+2023,,Didcot B,RWE Npower,CCGT,CCGT,Natural Gas,1450.0,England,South East,HV
+2023,,Cheshire,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,60.0,England,North West,LV
+2023,,Great Yarmouth,RWE Npower,CCGT,CCGT,Natural Gas,420.0,England,East of England,LV
+2023,,Hythe,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,44.0,England,South East,LV
+2023,,Staythorpe,RWE Npower,CCGT,CCGT,Natural Gas,1828.0,England,East Midlands,HV
+2023,,Pembroke,RWE Npower,CCGT,CCGT,Natural Gas,2199.0,Wales,Wales,HV
+2023,,Grimsby,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,20.0,England,Yorkshire and the Humber,LV
+2023,,Didcot GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,100.0,England,South East,HV
+2023,,Cowes,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South East,LV
+2023,,Little Barford GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,17.0,England,East Midlands,HV
+2023,,Peterhead,SSE Group,CCGT,CCGT,Natural Gas,1180.0,Scotland,Scotland,HV
+2023,,Keadby,SSE Group,CCGT,CCGT,Natural Gas,735.0,England,East Midlands,HV
+2023,,Medway,SSE Group,CCGT,CCGT,Natural Gas,755.0,England,South East,HV
+2023,,Burghfield,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South East,HV
+2023,,Chickerell,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,HV
+2023,,Keadby 2,SSE Group,CCGT,CCGT,Natural Gas,840.0,England,East Midlands,
+2023,,Bowmore,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,6.0,Scotland,Scotland,HV
+2023,,Kirkwall,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,16.0,Scotland,Scotland,HV
+2023,,Stornoway,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,23.0,Scotland,Scotland,HV
+2023,,Lerwick,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,67.0,Scotland,Scotland,LV
+2023,,Tiree,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2023,,Loch Carnan,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,11.0,Scotland,Scotland,HV
+2023,,Barra,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2023,,Arnish,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,10.0,Scotland,Scotland,HV
+2023,,West Burton CCGT,UK Transition Limited,CCGT,CCGT,Natural Gas,1332.0,England,East Midlands,HV
+2023,,Killingholme,Uniper UK,SINGLE_CYCLE,Single cycle,Natural Gas,600.0,England,Yorkshire and the Humber,HV
+2023,,Connahs Quay,Uniper UK,CCGT,CCGT,Sour Gas,1380.0,Wales,Wales,HV
+2023,,Cottam Development Centre,Uniper UK,CCGT,CCGT,Natural Gas,445.0,England,East Midlands,HV
+2023,,Enfield,Uniper UK,CCGT,CCGT,Natural Gas,408.0,England,London,HV
+2023,,Grain,Uniper UK,CCGT,CCGT,Natural Gas,1365.0,England,South East,HV
+2023,,Ratcliffe (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,34.0,England,East Midlands,HV
+2023,,Taylors Lane,Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,144.0,England,London,HV
+2023,,Grain (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,50.0,England,South East,HV
+2023,,Rye House,Vitol,CCGT,CCGT,Natural Gas,715.0,England,East of England,HV
+2023,,Damhead Creek,Vitol,CCGT,CCGT,Natural Gas,805.0,England,South East,HV
+2023,,Shoreham,Vitol,CCGT,CCGT,Natural Gas,420.0,England,South East,LV
+2023,,Blackburn,Vitol,CCGT,CCGT,Natural Gas,60.0,England,London,LV
+2023,,VPI,Vitol,CCGT,CCGT,Natural Gas,1268.0,England,Yorkshire and the Humber,HV
+2024,,Severn Power Ltd,Calon Energy,CCGT,CCGT,Natural Gas,850.0,England,0,LV
+2024,,Seabank Power Ltd,Co-owned by SSE Group and Cheung Kong Infrastructure Ltd,CCGT,CCGT,Natural Gas,1234.0,England,South West,HV
+2024,,Saltend Power Station,Energy Capital Partners,CCGT,CCGT,Natural Gas,1200.0,England,Yorkshire and the Humber,HV
+2024,,Indian Queens Power Ltd,Energy Capital Partners,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South West,HV
+2024,,EP SHB LTD,EPUKi,CCGT,CCGT,Natural Gas,1365.0,England,Yorkshire and the Humber,HV
+2024,,EP Langage Ltd,EPUKi,CCGT,CCGT,Natural Gas,905.0,England,South West,HV
+2024,,Corby Power Station,ESB,CCGT,CCGT,Natural Gas,407.0,England,East Midlands,HV
+2024,,Carrington Power,ESB,CCGT,CCGT,Natural Gas,910.0,England,North West,HV
+2024,,Rocksavage Power Company Ltd,Intergen,CCGT,CCGT,Natural Gas,810.0,England,North West,HV
+2024,,Coryton Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,800.0,England,South East,HV
+2024,,Spalding Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,950.0,England,East Midlands,HV
+2024,,Spalding Expansion OCGT,Intergen,CCGT,CCGT,Natural Gas,300.0,England,East Midlands,
+2024,,Marchwood Power,Marchwood Power,CCGT,CCGT,Natural Gas,898.0,England,South East,HV
+2024,,Fellside CHP,Part of PX Group,CCGT,CCGT,Natural Gas,105.0,England,North West,HV
+2024,,Peterborough Power Station,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,245.0,England,East of England,HV
+2024,,Croydon,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,London,
+2024,,Derby,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,East Midlands,
+2024,,Exeter,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,
+2024,,Heartlands,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,100.0,England,West Midlands,
+2024,,Peterborough Power Station PPL2 Gas Engines,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,49.0,England,East Midlands,
+2024,,Thornhill,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,
+2024,,Viking,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,North East,
+2024,,Little Barford,RWE Npower,CCGT,CCGT,Natural Gas,723.0,England,East of England,HV
+2024,,Kings Lynn,RWE Npower,CCGT,CCGT,Natural Gas,395.0,England,East of England,LV
+2024,,Didcot B,RWE Npower,CCGT,CCGT,Natural Gas,1450.0,England,South East,HV
+2024,,Cheshire,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,60.0,England,North West,LV
+2024,,Great Yarmouth,RWE Npower,CCGT,CCGT,Natural Gas,420.0,England,East of England,LV
+2024,,Hythe,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,44.0,England,South East,LV
+2024,,Staythorpe,RWE Npower,CCGT,CCGT,Natural Gas,1828.0,England,East Midlands,HV
+2024,,Pembroke,RWE Npower,CCGT,CCGT,Natural Gas,2199.0,Wales,Wales,HV
+2024,,Grimsby,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,20.0,England,Yorkshire and the Humber,LV
+2024,,Didcot GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,100.0,England,South East,HV
+2024,,Cowes,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South East,LV
+2024,,Little Barford GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,17.0,England,East Midlands,HV
+2024,,Peterhead,SSE Group,CCGT,CCGT,Natural Gas,1180.0,Scotland,Scotland,HV
+2024,,Keadby,SSE Group,CCGT,CCGT,Natural Gas,735.0,England,East Midlands,HV
+2024,,Medway,SSE Group,CCGT,CCGT,Natural Gas,755.0,England,South East,HV
+2024,,Burghfield,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South East,HV
+2024,,Chickerell,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,HV
+2024,,Keadby 2,SSE Group,CCGT,CCGT,Natural Gas,840.0,England,East Midlands,
+2024,,Bowmore,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,6.0,Scotland,Scotland,HV
+2024,,Kirkwall,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,16.0,Scotland,Scotland,HV
+2024,,Stornoway,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,23.0,Scotland,Scotland,HV
+2024,,Lerwick,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,67.0,Scotland,Scotland,LV
+2024,,Tiree,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2024,,Loch Carnan,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,11.0,Scotland,Scotland,HV
+2024,,Barra,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2024,,Arnish,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,10.0,Scotland,Scotland,HV
+2024,,West Burton CCGT,UK Transition Limited,CCGT,CCGT,Natural Gas,1332.0,England,East Midlands,HV
+2024,,Killingholme,Uniper UK,SINGLE_CYCLE,Single cycle,Natural Gas,600.0,England,Yorkshire and the Humber,HV
+2024,,Connahs Quay,Uniper UK,CCGT,CCGT,Sour Gas,1380.0,Wales,Wales,HV
+2024,,Cottam Development Centre,Uniper UK,CCGT,CCGT,Natural Gas,445.0,England,East Midlands,HV
+2024,,Enfield,Uniper UK,CCGT,CCGT,Natural Gas,408.0,England,London,HV
+2024,,Grain,Uniper UK,CCGT,CCGT,Natural Gas,1365.0,England,South East,HV
+2024,,Ratcliffe (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,34.0,England,East Midlands,HV
+2024,,Taylors Lane,Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,144.0,England,London,HV
+2024,,Grain (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,50.0,England,South East,HV
+2024,,Rye House,Vitol,CCGT,CCGT,Natural Gas,715.0,England,East of England,HV
+2024,,Damhead Creek,Vitol,CCGT,CCGT,Natural Gas,805.0,England,South East,HV
+2024,,Shoreham,Vitol,CCGT,CCGT,Natural Gas,420.0,England,South East,LV
+2024,,Blackburn,Vitol,CCGT,CCGT,Natural Gas,60.0,England,London,LV
+2024,,VPI,Vitol,CCGT,CCGT,Natural Gas,1268.0,England,Yorkshire and the Humber,HV
+2025,GAS-000377,Severn Power Ltd,Calon Energy,CCGT,CCGT,Natural Gas,850.0,Wales,Wales,HV
+2025,GAS-000197,Seabank Power Ltd,Co-owned by SSE Group and Cheung Kong Infrastructure Ltd,CCGT,CCGT,Natural Gas,1234.0,England,South West,HV
+2025,GAS-000198,Saltend Power Station,Energy Capital Partners,CCGT,CCGT,Natural Gas,1200.0,England,Yorkshire and the Humber,HV
+2025,OIL-000168,Indian Queens Power Ltd,Energy Capital Partners,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South West,HV
+2025,GAS-000169,EP SHB LTD,EPUKi,CCGT,CCGT,Natural Gas,1365.0,England,Yorkshire and the Humber,HV
+2025,GAS-000376,EP Langage Ltd,EPUKi,CCGT,CCGT,Natural Gas,905.0,England,South West,HV
+2025,GAS-000146,Corby Power Station,ESB,CCGT,CCGT,Natural Gas,407.0,England,East Midlands,HV
+2025,GAS-000941,Carrington Power,ESB,CCGT,CCGT,Natural Gas,884.0,England,North West,HV
+2025,GAS-000178,Rocksavage Power Company Ltd,Intergen,CCGT,CCGT,Natural Gas,810.0,England,North West,HV
+2025,GAS-000222,Coryton Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,800.0,England,South East,HV
+2025,GAS-000250,Spalding Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,950.0,England,East Midlands,HV
+2025,GAS-001280,Spalding Expansion OCGT,Intergen,SINGLE_CYCLE,Single cycle,Natural Gas,300.0,England,East Midlands,HV
+2025,GAS-000354,Marchwood Power,Marchwood Power,CCGT,CCGT,Natural Gas,898.0,England,South East,HV
+2025,GAS-000144,Peterborough Power Station,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,245.0,England,East of England,HV
+2025,XXX-001525,Croydon,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,London,LV
+2025,XXX-001526,Derby,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,East Midlands,LV
+2025,XXX-001527,Exeter,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,LV
+2025,XXX-001528,Heartlands,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,100.0,England,West Midlands,LV
+2025,XXX-001529,Peterborough Power Station PPL2 Gas Engines,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,49.0,England,East Midlands,LV
+2025,XXX-001530,Thornhill,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,LV
+2025,XXX-001531,Viking,River Nene,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,North East,HV
+2025,GAS-000151,Little Barford,RWE Npower,CCGT,CCGT,Natural Gas,735.0,England,East of England,HV
+2025,GAS-000170,Kings Lynn,RWE Npower,CCGT,CCGT,Natural Gas,395.0,England,East of England,LV
+2025,GAS-000176,Didcot B,RWE Npower,CCGT,CCGT,Natural Gas,1450.0,England,South East,HV
+2025,GAS-000210,Cheshire,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,North West,LV
+2025,GAS-000212,Great Yarmouth,RWE Npower,CCGT,CCGT,Natural Gas,420.0,England,East of England,LV
+2025,GAS-000282,Hythe,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,53.0,England,South East,LV
+2025,GAS-000375,Staythorpe,RWE Npower,CCGT,CCGT,Natural Gas,1828.0,England,East Midlands,HV
+2025,GAS-000453,Pembroke,RWE Npower,CCGT,CCGT,Natural Gas,2199.0,Wales,Wales,HV
+2025,GAS-001275,Grimsby,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,LV
+2025,OIL-000112,Didcot GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,100.0,England,South East,HV
+2025,OIL-000124,Cowes,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South East,LV
+2025,OIL-000301,Little Barford GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,17.0,England,East Midlands,HV
+2025,GAS-000120,Peterhead,SSE Group,CCGT,CCGT,Natural Gas,1180.0,Scotland,Scotland,HV
+2025,GAS-000123,Keadby,SSE Group,CCGT,CCGT,Natural Gas,735.0,England,East Midlands,HV
+2025,GAS-000152,Medway,SSE Group,CCGT,CCGT,Natural Gas,755.0,England,South East,HV
+2025,GAS-000182,Burghfield,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South East,HV
+2025,GAS-000183,Chickerell,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,HV
+2025,GAS-001553,Keadby 2,SSE Group,CCGT,CCGT,Natural Gas,840.0,England,East Midlands,HV
+2025,OIL-000012,Bowmore,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,6.0,Scotland,Scotland,HV
+2025,OIL-000029,Kirkwall,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,16.0,Scotland,Scotland,HV
+2025,OIL-000030,Stornoway,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,23.0,Scotland,Scotland,HV
+2025,OIL-000034,Lerwick,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,67.0,Scotland,Scotland,LV
+2025,OIL-000035,Tiree,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2025,OIL-000113,Loch Carnan,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,11.0,Scotland,Scotland,HV
+2025,OIL-000130,Barra,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,HV
+2025,OIL-000209,Arnish,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,10.0,Scotland,Scotland,HV
+2025,GAS-000502,West Burton CCGT,UK Transition Limited,CCGT,CCGT,Natural Gas,1332.0,England,East Midlands,HV
+2025,GAS-000136,Killingholme,Uniper UK,SINGLE_CYCLE,Single cycle,Natural Gas,600.0,England,Yorkshire and the Humber,HV
+2025,GAS-000162,Connahs Quay,Uniper UK,CCGT,CCGT,Sour Gas,1380.0,Wales,Wales,HV
+2025,GAS-000179,Cottam Development Centre,Uniper UK,CCGT,CCGT,Natural Gas,445.0,England,East Midlands,HV
+2025,GAS-000186,Enfield,Uniper UK,CCGT,CCGT,Natural Gas,408.0,England,London,HV
+2025,GAS-000404,Grain,Uniper UK,CCGT,CCGT,Natural Gas,1517.0,England,South East,HV
+2025,OIL-000104,Ratcliffe (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,34.0,England,East Midlands,HV
+2025,OIL-000119,Taylors Lane,Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,144.0,England,London,HV
+2025,OIL-000452,Grain (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,50.0,England,South East,HV
+2025,GAS-000138,Rye House,Vitol,CCGT,CCGT,Natural Gas,715.0,England,East of England,HV
+2025,GAS-000195,Damhead Creek,Vitol,CCGT,CCGT,Natural Gas,805.0,England,South East,HV
+2025,GAS-000196,Shoreham,Vitol,CCGT,CCGT,Natural Gas,420.0,England,South East,LV
+2025,GAS-000221,Blackburn,Vitol,CCGT,CCGT,Natural Gas,60.0,England,North West,LV
+2025,GAS-000249,VPI,Vitol,CCGT,CCGT,Natural Gas,1252.0,England,Yorkshire and the Humber,HV
+2026,GAS-000185,SUTTON BRIDGE POWER GENERATION,Calon Energy,CCGT,CCGT,Natural Gas,819.0,England,East Midlands,HV
+2026,GAS-000377,Severn Power Ltd,Calon Energy,CCGT,CCGT,Natural Gas,850.0,Wales,Wales,HV
+2026,GAS-000197,Seabank Power Ltd,Co-owned by SSE Group and Cheung Kong Infrastructure Ltd,CCGT,CCGT,Natural Gas,1205.0,England,South West,HV
+2026,GAS-000198,Saltend Power Station,Energy Capital Partners,CCGT,CCGT,Natural Gas,1200.0,England,Yorkshire and the Humber,HV
+2026,OIL-000168,Indian Queens Power Ltd,Energy Capital Partners,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South West,HV
+2026,GAS-000169,EP SHB LTD,EPPDII Ltd,CCGT,CCGT,Natural Gas,1400.0,England,Yorkshire and the Humber,HV
+2026,GAS-000376,EP Langage Ltd,EPUKi,CCGT,CCGT,Natural Gas,905.0,England,South West,HV
+2026,GAS-000941,Carrington Power,ESB,CCGT,CCGT,Natural Gas,884.0,England,North West,HV
+2026,GAS-000178,Rocksavage Power Company Ltd,Intergen,CCGT,CCGT,Natural Gas,810.0,England,North West,HV
+2026,GAS-000222,Coryton Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,800.0,England,South East,HV
+2026,GAS-000250,Spalding Energy Company Ltd,Intergen,CCGT,CCGT,Natural Gas,950.0,England,East Midlands,HV
+2026,GAS-001280,Spalding Expansion OCGT,Intergen,SINGLE_CYCLE,Single cycle,Natural Gas,299.0,England,East Midlands,HV
+2026,GAS-000354,Marchwood Power,Marchwood Power,CCGT,CCGT,Natural Gas,898.0,England,South East,HV
+2026,GAS-000153,Fellside CHP,Part of PX Group,CCGT,CCGT,Natural Gas,105.0,England,North West,HV
+2026,GAS-000151,Little Barford,RWE Npower,CCGT,CCGT,Natural Gas,735.0,England,East of England,HV
+2026,GAS-000170,Kings Lynn,RWE Npower,CCGT,CCGT,Natural Gas,395.0,England,East of England,LV
+2026,GAS-000176,Didcot B,RWE Npower,CCGT,CCGT,Natural Gas,1490.0,England,South East,HV
+2026,GAS-000210,Cheshire,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,60.0,England,North West,LV
+2026,GAS-000212,Great Yarmouth,RWE Npower,CCGT,CCGT,Natural Gas,420.0,England,East of England,LV
+2026,GAS-000282,Hythe,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,53.0,England,South East,LV
+2026,GAS-000375,Staythorpe,RWE Npower,CCGT,CCGT,Natural Gas,1828.0,England,East Midlands,HV
+2026,GAS-000453,Pembroke,RWE Npower,CCGT,CCGT,Natural Gas,2325.0,Wales,Wales,HV
+2026,GAS-001275,Grimsby,RWE Npower,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,LV
+2026,OIL-000112,Didcot GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,100.0,England,South East,LV
+2026,OIL-000124,Cowes,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,140.0,England,South East,LV
+2026,OIL-000301,Little Barford GT,RWE Npower,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,17.0,England,East Midlands,HV
+2026,GAS-000120,Peterhead,SSE Group,CCGT,CCGT,Natural Gas,1180.0,Scotland,Scotland,HV
+2026,GAS-000123,Keadby,SSE Group,CCGT,CCGT,Natural Gas,732.0,England,East Midlands,HV
+2026,GAS-000152,Medway,SSE Group,CCGT,CCGT,Natural Gas,755.0,England,South East,HV
+2026,GAS-000182,Burghfield,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South East,HV
+2026,GAS-000183,Chickerell,SSE Group,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,HV
+2026,GAS-001553,Keadby 2,SSE Group,CCGT,CCGT,Natural Gas,840.0,England,East Midlands,HV
+2026,OIL-000012,Bowmore,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,6.0,Scotland,Scotland,LV
+2026,OIL-000029,Kirkwall,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,16.0,Scotland,Scotland,LV
+2026,OIL-000030,Stornoway,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,23.0,Scotland,Scotland,LV
+2026,OIL-000034,Lerwick,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,67.0,Scotland,Scotland,LV
+2026,OIL-000035,Tiree,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,LV
+2026,OIL-000113,Loch Carnan,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,11.2,Scotland,Scotland,LV
+2026,OIL-000130,Barra,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,2.5,Scotland,Scotland,LV
+2026,OIL-000209,Arnish,SSE Group,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,10.0,Scotland,Scotland,LV
+2026,GAS-000502,West Burton CCGT,UK Transition Limited,CCGT,CCGT,Natural Gas,1332.0,England,East Midlands,HV
+2026,GAS-000136,Killingholme,Uniper UK,SINGLE_CYCLE,Single cycle,Natural Gas,619.0,England,Yorkshire and the Humber,HV
+2026,GAS-000162,Connahs Quay,Uniper UK,CCGT,CCGT,Natural Gas,1380.0,Wales,Wales,HV
+2026,GAS-000179,Cottam Development Centre,Uniper UK,CCGT,CCGT,Natural Gas,445.0,England,East Midlands,HV
+2026,GAS-000186,Enfield,Uniper UK,CCGT,CCGT,Natural Gas,408.0,England,London,HV
+2026,GAS-000404,Grain,Uniper UK,CCGT,CCGT,Natural Gas,1404.0,England,South East,HV
+2026,OIL-000119,Taylors Lane,Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,144.0,England,London,HV
+2026,OIL-000452,Grain (OCGT),Uniper UK,SINGLE_CYCLE,Single cycle,Diesel/Gas Oil,50.0,England,South East,HV
+2026,GAS-000138,Rye House,Vitol,CCGT,CCGT,Natural Gas,715.0,England,East of England,HV
+2026,GAS-000195,Damhead Creek,Vitol,CCGT,CCGT,Natural Gas,805.0,England,South East,HV
+2026,GAS-000196,Shoreham,Vitol,CCGT,CCGT,Natural Gas,420.0,England,South East,LV
+2026,GAS-000221,Blackburn,Vitol,CCGT,CCGT,Natural Gas,60.0,England,North West,LV
+2026,GAS-000249,VPI,Vitol,CCGT,CCGT,Natural Gas,1252.0,England,Yorkshire and the Humber,HV
+2026,XXX-001661,VPI Immingham B,Vitol,SINGLE_CYCLE,Single cycle,Natural Gas,299.0,England,Yorkshire and the Humber,HV
+2026,GAS-000144,Peterborough Power Station,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,245.0,England,East of England,LV
+2026,XXX-001525,Croydon,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,London,LV
+2026,XXX-001526,Derby,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,East Midlands,LV
+2026,XXX-001527,Exeter,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,South West,LV
+2026,XXX-001528,Heartlands,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,100.0,England,West Midlands,LV
+2026,XXX-001529,Peterborough Power Station PPL2 Gas Engines,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,49.0,England,East Midlands,LV
+2026,XXX-001530,Thornhill,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,40.0,England,Yorkshire and the Humber,LV
+2026,XXX-001531,Viking,Whitetower Energy Ltd,SINGLE_CYCLE,Single cycle,Natural Gas,50.0,England,North East,HV

@@ -1,0 +1,48 @@
+{
+  "meaning": "2025 held-out reconstruction using only calendar and capacity",
+  "selection": "2023 train, 2024 validation, lowest active-period MAE",
+  "selected_statistic": "mean",
+  "selected_day_window": 45,
+  "validation_2024": {
+    "all_periods": 17424,
+    "active_periods": 9008,
+    "mae_all_mw": 537.93,
+    "mae_active_mw": 1036.83,
+    "rmse_active_mw": 1390.58,
+    "bias_active_mw": 253.73
+  },
+  "test_2025": {
+    "all_periods": 17424,
+    "active_periods": 9064,
+    "mae_all_mw": 696.54,
+    "mae_active_mw": 1335.5,
+    "rmse_active_mw": 1843.68,
+    "bias_active_mw": -358.6
+  },
+  "four_example_days_calendar": {
+    "all_periods": 192,
+    "active_periods": 101,
+    "mae_all_mw": 597.05,
+    "mae_active_mw": 1131.85,
+    "rmse_active_mw": 1606.73,
+    "bias_active_mw": 1092.17
+  },
+  "four_example_days_neso_prior_noon": {
+    "all_periods": 192,
+    "active_periods": 101,
+    "mae_all_mw": 227.98,
+    "mae_active_mw": 433.08,
+    "rmse_active_mw": 606.58,
+    "bias_active_mw": 129.51
+  },
+  "omitted_clock_change_dates": [
+    "2023-03-26",
+    "2023-10-29",
+    "2024-03-31",
+    "2024-10-27",
+    "2025-03-30",
+    "2025-10-26"
+  ],
+  "active_metric": "actual > 100 MW or prediction > 100 MW",
+  "four_day_comparison_active_metric": "common mask: actual, calendar model, or NESO forecast > 100 MW"
+}

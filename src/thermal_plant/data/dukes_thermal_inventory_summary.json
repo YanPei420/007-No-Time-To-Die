@@ -1,0 +1,34 @@
+{
+  "2023_CCGT": {
+    "stations": 33,
+    "installed_capacity_mw": 29457.0
+  },
+  "2023_SINGLE_CYCLE": {
+    "stations": 29,
+    "installed_capacity_mw": 2221.0
+  },
+  "2024_CCGT": {
+    "stations": 33,
+    "installed_capacity_mw": 29457.0
+  },
+  "2024_SINGLE_CYCLE": {
+    "stations": 29,
+    "installed_capacity_mw": 2221.0
+  },
+  "2025_CCGT": {
+    "stations": 31,
+    "installed_capacity_mw": 29174.0
+  },
+  "2025_SINGLE_CYCLE": {
+    "stations": 30,
+    "installed_capacity_mw": 2530.0
+  },
+  "2026_CCGT": {
+    "stations": 32,
+    "installed_capacity_mw": 29747.0
+  },
+  "2026_SINGLE_CYCLE": {
+    "stations": 30,
+    "installed_capacity_mw": 2833.2
+  }
+}

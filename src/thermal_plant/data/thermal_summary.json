@@ -1,0 +1,77 @@
+{
+  "source": "Elexon FUELHH local monthly archives, average MW per settlement period",
+  "quality_rule": "Keep 48-period days with all three fuels and nonnegative values; drop days with CCGT absolute adjacent change >5000 MW.",
+  "excluded_dates": {
+    "ccgt_jump_above_5gw": [
+      "2023-01-24",
+      "2023-06-07",
+      "2023-06-27",
+      "2023-09-28",
+      "2023-10-17",
+      "2023-11-14",
+      "2023-12-05",
+      "2023-12-08",
+      "2024-01-23",
+      "2024-03-12",
+      "2024-07-11",
+      "2024-08-29",
+      "2024-12-05",
+      "2024-12-10",
+      "2025-03-11",
+      "2025-07-10"
+    ],
+    "nonstandard_or_incomplete_day": [
+      "2023-03-26",
+      "2023-07-17",
+      "2023-10-29",
+      "2023-12-29",
+      "2024-03-31",
+      "2024-10-27",
+      "2025-03-30",
+      "2025-10-26"
+    ]
+  },
+  "train_2023_2024": {
+    "days": 711,
+    "periods": 34128,
+    "ccgt_energy_twh": 154.761,
+    "ccgt_mean_mw": 9069.4,
+    "ccgt_max_observed_mw": 27339,
+    "ccgt_daily_energy_mwh_median": 198411,
+    "ccgt_daily_energy_mwh_p10": 90896,
+    "ccgt_daily_energy_mwh_p90": 368632,
+    "ccgt_up_change_mw_per_halfhour_p95": 1432,
+    "ccgt_up_change_mw_per_halfhour_p99": 2520,
+    "ccgt_down_change_mw_per_halfhour_p95": 1487,
+    "ccgt_down_change_mw_per_halfhour_p99": 2377,
+    "ocgt_energy_gwh": 289.24,
+    "ocgt_max_observed_mw": 891,
+    "ocgt_nonzero_fraction": 0.607,
+    "ocgt_up_change_mw_per_halfhour_p99": 156,
+    "ocgt_down_change_mw_per_halfhour_p99": 162
+  },
+  "holdout_2025": {
+    "days": 361,
+    "periods": 17328,
+    "ccgt_energy_twh": 76.489,
+    "ccgt_mean_mw": 8828.3,
+    "ccgt_max_observed_mw": 26731,
+    "ccgt_daily_energy_mwh_median": 186830,
+    "ccgt_daily_energy_mwh_p10": 90560,
+    "ccgt_daily_energy_mwh_p90": 386410,
+    "ccgt_up_change_mw_per_halfhour_p95": 1612,
+    "ccgt_up_change_mw_per_halfhour_p99": 2642,
+    "ccgt_down_change_mw_per_halfhour_p95": 1586,
+    "ccgt_down_change_mw_per_halfhour_p99": 2296,
+    "ocgt_energy_gwh": 178.6,
+    "ocgt_max_observed_mw": 995,
+    "ocgt_nonzero_fraction": 0.679,
+    "ocgt_up_change_mw_per_halfhour_p99": 186,
+    "ocgt_down_change_mw_per_halfhour_p99": 169
+  },
+  "notes": [
+    "CCGT and OCGT are national fuel aggregates, not individual plants.",
+    "Observed half-hour changes are dispatch outcomes, not certified plant ramp limits.",
+    "The empirical maximum is not installed or available capacity."
+  ]
+}

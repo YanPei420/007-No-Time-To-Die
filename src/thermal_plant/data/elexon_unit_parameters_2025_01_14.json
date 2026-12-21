@@ -1,0 +1,754 @@
+{
+  "T_CARR-1": {
+    "source_urls": {
+      "rates": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates?bmUnit=T_CARR-1&snapshotAt=2025-01-14T09%3A30Z",
+      "dynamic": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic?bmUnit=T_CARR-1&snapshotAt=2025-01-14T09%3A30Z",
+      "mel": "https://data.elexon.co.uk/bmrs/api/v1/datasets/MELS?bmUnit=T_CARR-1&from=2025-01-14T09%3A00Z&to=2025-01-14T09%3A30Z"
+    },
+    "payload": {
+      "rates": {
+        "metadata": {
+          "datasets": [
+            "RDRE",
+            "RURE",
+            "RURI",
+            "RDRI"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "RURE",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 12,
+            "time": "2025-01-14T05:40:00Z",
+            "rate1": 15.7,
+            "elbow2": 130.0,
+            "rate2": 28.0,
+            "elbow3": 180.0,
+            "rate3": 28.0,
+            "nationalGridBmUnit": "CARR-1",
+            "bmUnit": "T_CARR-1"
+          },
+          {
+            "dataset": "RDRE",
+            "settlementDate": "2021-05-15",
+            "settlementPeriod": 43,
+            "time": "2021-05-15T20:24:00Z",
+            "rate1": 28.0,
+            "elbow2": 130.0,
+            "rate2": 16.4,
+            "elbow3": 100.0,
+            "rate3": 16.4,
+            "nationalGridBmUnit": "CARR-1",
+            "bmUnit": "T_CARR-1"
+          }
+        ]
+      },
+      "dynamic": {
+        "metadata": {
+          "datasets": [
+            "SEL",
+            "SIL",
+            "MZT",
+            "MNZT",
+            "MDV",
+            "MDP",
+            "NTB",
+            "NTO",
+            "NDZ"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "SEL",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2024-06-12T14:13:00Z",
+            "value": 176,
+            "settlementDate": "2024-06-12",
+            "settlementPeriod": 31
+          },
+          {
+            "dataset": "NDZ",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2022-08-13T05:09:00Z",
+            "value": 55,
+            "settlementDate": "2022-08-13",
+            "settlementPeriod": 13
+          },
+          {
+            "dataset": "MNZT",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2022-08-13T05:03:00Z",
+            "value": 360,
+            "settlementDate": "2022-08-13",
+            "settlementPeriod": 13
+          },
+          {
+            "dataset": "MZT",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2020-10-02T15:04:00Z",
+            "value": 240,
+            "settlementDate": "2020-10-02",
+            "settlementPeriod": 33
+          },
+          {
+            "dataset": "NTB",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2020-05-27T11:00:00Z",
+            "value": 2,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 25
+          },
+          {
+            "dataset": "NTO",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2020-05-27T10:58:00Z",
+            "value": 2,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "SIL",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2020-05-27T10:49:00Z",
+            "value": 0,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MDP",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2016-09-17T14:45:00Z",
+            "value": 30,
+            "settlementDate": "2016-09-17",
+            "settlementPeriod": 32
+          },
+          {
+            "dataset": "MDV",
+            "bmUnit": "T_CARR-1",
+            "nationalGridBmUnit": "CARR-1",
+            "time": "2016-09-17T14:45:00Z",
+            "value": 200,
+            "settlementDate": "2016-09-17",
+            "settlementPeriod": 32
+          }
+        ]
+      },
+      "mel": {
+        "data": [
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 20,
+            "timeFrom": "2025-01-14T09:30:00Z",
+            "timeTo": "2025-01-14T10:00:00Z",
+            "levelFrom": 443,
+            "levelTo": 443,
+            "notificationTime": "2025-01-14T07:34:52Z",
+            "notificationSequence": 146481933,
+            "nationalGridBmUnit": "CARR-1",
+            "bmUnit": "T_CARR-1"
+          },
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 19,
+            "timeFrom": "2025-01-14T09:00:00Z",
+            "timeTo": "2025-01-14T09:30:00Z",
+            "levelFrom": 443,
+            "levelTo": 443,
+            "notificationTime": "2025-01-14T07:34:52Z",
+            "notificationSequence": 146481933,
+            "nationalGridBmUnit": "CARR-1",
+            "bmUnit": "T_CARR-1"
+          }
+        ]
+      }
+    }
+  },
+  "T_CARR-2": {
+    "source_urls": {
+      "rates": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates?bmUnit=T_CARR-2&snapshotAt=2025-01-14T09%3A30Z",
+      "dynamic": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic?bmUnit=T_CARR-2&snapshotAt=2025-01-14T09%3A30Z",
+      "mel": "https://data.elexon.co.uk/bmrs/api/v1/datasets/MELS?bmUnit=T_CARR-2&from=2025-01-14T09%3A00Z&to=2025-01-14T09%3A30Z"
+    },
+    "payload": {
+      "rates": {
+        "metadata": {
+          "datasets": [
+            "RDRE",
+            "RURE",
+            "RURI",
+            "RDRI"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "RURE",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 12,
+            "time": "2025-01-14T05:37:00Z",
+            "rate1": 15.7,
+            "elbow2": 130.0,
+            "rate2": 28.0,
+            "elbow3": 180.0,
+            "rate3": 28.0,
+            "nationalGridBmUnit": "CARR-2",
+            "bmUnit": "T_CARR-2"
+          },
+          {
+            "dataset": "RDRE",
+            "settlementDate": "2020-09-26",
+            "settlementPeriod": 6,
+            "time": "2020-09-26T01:49:00Z",
+            "rate1": 28.0,
+            "elbow2": 130.0,
+            "rate2": 16.4,
+            "elbow3": 100.0,
+            "rate3": 16.4,
+            "nationalGridBmUnit": "CARR-2",
+            "bmUnit": "T_CARR-2"
+          }
+        ]
+      },
+      "dynamic": {
+        "metadata": {
+          "datasets": [
+            "SEL",
+            "SIL",
+            "MZT",
+            "MNZT",
+            "MDV",
+            "MDP",
+            "NTB",
+            "NTO",
+            "NDZ"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "SEL",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2024-08-13T09:50:00Z",
+            "value": 176,
+            "settlementDate": "2024-08-13",
+            "settlementPeriod": 22
+          },
+          {
+            "dataset": "MNZT",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2024-01-24T18:07:00Z",
+            "value": 360,
+            "settlementDate": "2024-01-24",
+            "settlementPeriod": 37
+          },
+          {
+            "dataset": "MZT",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2024-01-24T18:07:00Z",
+            "value": 240,
+            "settlementDate": "2024-01-24",
+            "settlementPeriod": 37
+          },
+          {
+            "dataset": "NDZ",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2021-08-16T17:28:00Z",
+            "value": 55,
+            "settlementDate": "2021-08-16",
+            "settlementPeriod": 37
+          },
+          {
+            "dataset": "NTB",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2020-05-27T11:19:00Z",
+            "value": 2,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 25
+          },
+          {
+            "dataset": "NTO",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2020-05-27T11:18:00Z",
+            "value": 2,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 25
+          },
+          {
+            "dataset": "SIL",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2020-05-27T11:17:00Z",
+            "value": 0,
+            "settlementDate": "2020-05-27",
+            "settlementPeriod": 25
+          },
+          {
+            "dataset": "MDP",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2017-07-30T19:07:00Z",
+            "value": 30,
+            "settlementDate": "2017-07-30",
+            "settlementPeriod": 41
+          },
+          {
+            "dataset": "MDV",
+            "bmUnit": "T_CARR-2",
+            "nationalGridBmUnit": "CARR-2",
+            "time": "2017-07-30T19:07:00Z",
+            "value": 200,
+            "settlementDate": "2017-07-30",
+            "settlementPeriod": 41
+          }
+        ]
+      },
+      "mel": {
+        "data": [
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 20,
+            "timeFrom": "2025-01-14T09:30:00Z",
+            "timeTo": "2025-01-14T10:00:00Z",
+            "levelFrom": 438,
+            "levelTo": 438,
+            "notificationTime": "2025-01-14T06:55:39Z",
+            "notificationSequence": 146430234,
+            "nationalGridBmUnit": "CARR-2",
+            "bmUnit": "T_CARR-2"
+          },
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 19,
+            "timeFrom": "2025-01-14T09:00:00Z",
+            "timeTo": "2025-01-14T09:30:00Z",
+            "levelFrom": 438,
+            "levelTo": 438,
+            "notificationTime": "2025-01-14T06:55:39Z",
+            "notificationSequence": 146479023,
+            "nationalGridBmUnit": "CARR-2",
+            "bmUnit": "T_CARR-2"
+          }
+        ]
+      }
+    }
+  },
+  "E_BURGH-1": {
+    "source_urls": {
+      "rates": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates?bmUnit=E_BURGH-1&snapshotAt=2025-01-14T09%3A30Z",
+      "dynamic": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic?bmUnit=E_BURGH-1&snapshotAt=2025-01-14T09%3A30Z",
+      "mel": "https://data.elexon.co.uk/bmrs/api/v1/datasets/MELS?bmUnit=E_BURGH-1&from=2025-01-14T09%3A00Z&to=2025-01-14T09%3A30Z"
+    },
+    "payload": {
+      "rates": {
+        "metadata": {
+          "datasets": [
+            "RDRE",
+            "RURE",
+            "RURI",
+            "RDRI"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "RDRE",
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24,
+            "time": "2022-06-30T10:42:00Z",
+            "rate1": 7.5,
+            "elbow2": 37.0,
+            "rate2": 7.5,
+            "elbow3": 14.0,
+            "rate3": 7.5,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          },
+          {
+            "dataset": "RURE",
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24,
+            "time": "2022-06-30T10:42:00Z",
+            "rate1": 6.5,
+            "elbow2": 13.0,
+            "rate2": 6.5,
+            "elbow3": 26.0,
+            "rate3": 6.5,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          },
+          {
+            "dataset": "RDRI",
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 24,
+            "time": "2019-10-14T10:47:00Z",
+            "rate1": 1.0,
+            "elbow2": -1.0,
+            "rate2": 1.0,
+            "elbow3": -2.0,
+            "rate3": 1.0,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          },
+          {
+            "dataset": "RURI",
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 24,
+            "time": "2019-10-14T10:46:00Z",
+            "rate1": 1.0,
+            "elbow2": -2.0,
+            "rate2": 1.0,
+            "elbow3": -1.0,
+            "rate3": 1.0,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          }
+        ]
+      },
+      "dynamic": {
+        "metadata": {
+          "datasets": [
+            "SEL",
+            "SIL",
+            "MZT",
+            "MNZT",
+            "MDV",
+            "MDP",
+            "NTB",
+            "NTO",
+            "NDZ"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "SEL",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2024-07-04T15:40:00Z",
+            "value": 35,
+            "settlementDate": "2024-07-04",
+            "settlementPeriod": 34
+          },
+          {
+            "dataset": "MZT",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2022-06-30T10:41:00Z",
+            "value": 60,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "NDZ",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2022-06-30T10:41:00Z",
+            "value": 13,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MNZT",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2022-06-30T10:40:00Z",
+            "value": 120,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "SIL",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2022-06-20T17:31:00Z",
+            "value": 0,
+            "settlementDate": "2022-06-20",
+            "settlementPeriod": 38
+          },
+          {
+            "dataset": "MDP",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2020-11-10T11:53:00Z",
+            "value": 8,
+            "settlementDate": "2020-11-10",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MDV",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2020-11-10T11:53:00Z",
+            "value": 45,
+            "settlementDate": "2020-11-10",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "NTO",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2019-10-14T09:08:00Z",
+            "value": 2,
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 21
+          },
+          {
+            "dataset": "NTB",
+            "bmUnit": "E_BURGH-1",
+            "nationalGridBmUnit": "BURGH-1",
+            "time": "2019-10-14T09:07:00Z",
+            "value": 2,
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 21
+          }
+        ]
+      },
+      "mel": {
+        "data": [
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 20,
+            "timeFrom": "2025-01-14T09:30:00Z",
+            "timeTo": "2025-01-14T10:00:00Z",
+            "levelFrom": 45,
+            "levelTo": 45,
+            "notificationTime": "2025-01-12T00:36:32Z",
+            "notificationSequence": 146379950,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          },
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 19,
+            "timeFrom": "2025-01-14T09:00:00Z",
+            "timeTo": "2025-01-14T09:30:00Z",
+            "levelFrom": 45,
+            "levelTo": 45,
+            "notificationTime": "2025-01-12T00:36:32Z",
+            "notificationSequence": 146379950,
+            "nationalGridBmUnit": "BURGH-1",
+            "bmUnit": "E_BURGH-1"
+          }
+        ]
+      }
+    }
+  },
+  "E_CHICK-1": {
+    "source_urls": {
+      "rates": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic/rates?bmUnit=E_CHICK-1&snapshotAt=2025-01-14T09%3A30Z",
+      "dynamic": "https://data.elexon.co.uk/bmrs/api/v1/balancing/dynamic?bmUnit=E_CHICK-1&snapshotAt=2025-01-14T09%3A30Z",
+      "mel": "https://data.elexon.co.uk/bmrs/api/v1/datasets/MELS?bmUnit=E_CHICK-1&from=2025-01-14T09%3A00Z&to=2025-01-14T09%3A30Z"
+    },
+    "payload": {
+      "rates": {
+        "metadata": {
+          "datasets": [
+            "RDRE",
+            "RURE",
+            "RURI",
+            "RDRI"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "RDRE",
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24,
+            "time": "2022-06-30T10:45:00Z",
+            "rate1": 7.5,
+            "elbow2": 37.0,
+            "rate2": 7.5,
+            "elbow3": 14.0,
+            "rate3": 7.5,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          },
+          {
+            "dataset": "RURI",
+            "settlementDate": "2019-10-27",
+            "settlementPeriod": 33,
+            "time": "2019-10-27T15:22:00Z",
+            "rate1": 1.0,
+            "elbow2": -2.0,
+            "rate2": 1.0,
+            "elbow3": -1.0,
+            "rate3": 1.0,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          },
+          {
+            "dataset": "RDRI",
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 24,
+            "time": "2019-10-14T10:52:00Z",
+            "rate1": 1.0,
+            "elbow2": -1.0,
+            "rate2": 1.0,
+            "elbow3": -2.0,
+            "rate3": 1.0,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          },
+          {
+            "dataset": "RURE",
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 21,
+            "time": "2019-10-14T09:28:00Z",
+            "rate1": 6.5,
+            "elbow2": 13.0,
+            "rate2": 6.5,
+            "elbow3": 26.0,
+            "rate3": 6.5,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          }
+        ]
+      },
+      "dynamic": {
+        "metadata": {
+          "datasets": [
+            "SEL",
+            "SIL",
+            "MZT",
+            "MNZT",
+            "MDV",
+            "MDP",
+            "NTB",
+            "NTO",
+            "NDZ"
+          ]
+        },
+        "data": [
+          {
+            "dataset": "SEL",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2024-09-11T15:49:00Z",
+            "value": 35,
+            "settlementDate": "2024-09-11",
+            "settlementPeriod": 34
+          },
+          {
+            "dataset": "NDZ",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2022-06-30T10:44:00Z",
+            "value": 13,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "NTB",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2022-06-30T10:44:00Z",
+            "value": 2,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "NTO",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2022-06-30T10:44:00Z",
+            "value": 2,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MNZT",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2022-06-30T10:43:00Z",
+            "value": 120,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MZT",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2022-06-30T10:43:00Z",
+            "value": 60,
+            "settlementDate": "2022-06-30",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MDP",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2020-11-10T11:54:00Z",
+            "value": 8,
+            "settlementDate": "2020-11-10",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "MDV",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2020-11-10T11:54:00Z",
+            "value": 45,
+            "settlementDate": "2020-11-10",
+            "settlementPeriod": 24
+          },
+          {
+            "dataset": "SIL",
+            "bmUnit": "E_CHICK-1",
+            "nationalGridBmUnit": "CHICK-1",
+            "time": "2019-10-14T09:30:00Z",
+            "value": 0,
+            "settlementDate": "2019-10-14",
+            "settlementPeriod": 22
+          }
+        ]
+      },
+      "mel": {
+        "data": [
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 20,
+            "timeFrom": "2025-01-14T09:30:00Z",
+            "timeTo": "2025-01-14T10:00:00Z",
+            "levelFrom": 45,
+            "levelTo": 45,
+            "notificationTime": "2025-01-12T01:07:07Z",
+            "notificationSequence": 146379932,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          },
+          {
+            "dataset": "MELS",
+            "settlementDate": "2025-01-14",
+            "settlementPeriod": 19,
+            "timeFrom": "2025-01-14T09:00:00Z",
+            "timeTo": "2025-01-14T09:30:00Z",
+            "levelFrom": 45,
+            "levelTo": 45,
+            "notificationTime": "2025-01-12T01:07:07Z",
+            "notificationSequence": 146379932,
+            "nationalGridBmUnit": "CHICK-1",
+            "bmUnit": "E_CHICK-1"
+          }
+        ]
+      }
+    }
+  }
+}

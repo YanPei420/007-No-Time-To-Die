@@ -1,0 +1,114 @@
+{
+  "2025_daily_energy_within_train_month_p10_p90_fraction": 0.7922437673130194,
+  "monthly": {
+    "1": {
+      "train_median_gwh": 260.38325,
+      "train_p10_gwh": 93.67245,
+      "train_p90_gwh": 473.38825,
+      "test_median_gwh": 375.9635,
+      "test_p10_gwh": 160.287,
+      "test_p90_gwh": 503.354,
+      "test_days_in_train_p10_p90_fraction": 0.7741935483870968
+    },
+    "2": {
+      "train_median_gwh": 252.266,
+      "train_p10_gwh": 118.4678,
+      "train_p90_gwh": 374.62799999999993,
+      "test_median_gwh": 293.40575,
+      "test_p10_gwh": 120.55605,
+      "test_p90_gwh": 424.12105,
+      "test_days_in_train_p10_p90_fraction": 0.6071428571428571
+    },
+    "3": {
+      "train_median_gwh": 216.319,
+      "train_p10_gwh": 95.63510000000001,
+      "train_p90_gwh": 424.57630000000006,
+      "test_median_gwh": 262.0435,
+      "test_p10_gwh": 140.692,
+      "test_p90_gwh": 358.61879999999996,
+      "test_days_in_train_p10_p90_fraction": 0.9310344827586207
+    },
+    "4": {
+      "train_median_gwh": 188.39575,
+      "train_p10_gwh": 57.521550000000005,
+      "train_p90_gwh": 320.89305,
+      "test_median_gwh": 189.6125,
+      "test_p10_gwh": 92.15254999999999,
+      "test_p90_gwh": 288.18985,
+      "test_days_in_train_p10_p90_fraction": 0.9333333333333333
+    },
+    "5": {
+      "train_median_gwh": 199.33875,
+      "train_p10_gwh": 101.39200000000001,
+      "train_p90_gwh": 286.935,
+      "test_median_gwh": 125.848,
+      "test_p10_gwh": 72.839,
+      "test_p90_gwh": 229.334,
+      "test_days_in_train_p10_p90_fraction": 0.7096774193548387
+    },
+    "6": {
+      "train_median_gwh": 175.38125,
+      "train_p10_gwh": 88.1198,
+      "train_p90_gwh": 307.48785000000004,
+      "test_median_gwh": 120.10125,
+      "test_p10_gwh": 81.7062,
+      "test_p90_gwh": 192.15005000000002,
+      "test_days_in_train_p10_p90_fraction": 0.8333333333333334
+    },
+    "7": {
+      "train_median_gwh": 166.22325,
+      "train_p10_gwh": 99.00485,
+      "train_p90_gwh": 280.4937,
+      "test_median_gwh": 176.16449999999998,
+      "test_p10_gwh": 97.58075,
+      "test_p90_gwh": 235.88605,
+      "test_days_in_train_p10_p90_fraction": 0.8333333333333334
+    },
+    "8": {
+      "train_median_gwh": 145.523,
+      "train_p10_gwh": 75.699,
+      "train_p90_gwh": 291.5795,
+      "test_median_gwh": 149.9385,
+      "test_p10_gwh": 89.663,
+      "test_p90_gwh": 260.979,
+      "test_days_in_train_p10_p90_fraction": 0.967741935483871
+    },
+    "9": {
+      "train_median_gwh": 186.4635,
+      "train_p10_gwh": 102.3843,
+      "train_p90_gwh": 331.03510000000006,
+      "test_median_gwh": 163.085,
+      "test_p10_gwh": 83.66645000000001,
+      "test_p90_gwh": 268.42175000000003,
+      "test_days_in_train_p10_p90_fraction": 0.6333333333333333
+    },
+    "10": {
+      "train_median_gwh": 210.4735,
+      "train_p10_gwh": 104.9407,
+      "train_p90_gwh": 329.1614,
+      "test_median_gwh": 214.83800000000002,
+      "test_p10_gwh": 82.2756,
+      "test_p90_gwh": 425.45865000000003,
+      "test_days_in_train_p10_p90_fraction": 0.5333333333333333
+    },
+    "11": {
+      "train_median_gwh": 287.3255,
+      "train_p10_gwh": 137.03080000000003,
+      "train_p90_gwh": 441.2012,
+      "test_median_gwh": 223.27525,
+      "test_p10_gwh": 108.77560000000001,
+      "test_p90_gwh": 412.76295,
+      "test_days_in_train_p10_p90_fraction": 0.7333333333333333
+    },
+    "12": {
+      "train_median_gwh": 154.7785,
+      "train_p10_gwh": 75.71770000000001,
+      "train_p90_gwh": 463.52649999999994,
+      "test_median_gwh": 205.9015,
+      "test_p10_gwh": 116.464,
+      "test_p90_gwh": 322.81,
+      "test_days_in_train_p10_p90_fraction": 1.0
+    }
+  },
+  "interpretation": "Descriptive distribution check, not a forecast or plant-dynamics calibration."
+}

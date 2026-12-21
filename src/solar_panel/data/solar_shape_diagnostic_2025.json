@@ -1,0 +1,9 @@
+{
+  "meaning": "Ex-post same-day shape diagnostic; not a day-ahead forecast",
+  "days": 363,
+  "calendar_active_mae_gw": 1.327,
+  "ex_post_scaled_active_mae_gw": 0.451,
+  "mae_reduction_fraction": 0.66,
+  "actual_active_half_hour_ramp_median_gw": 0.568,
+  "actual_active_half_hour_ramp_p95_gw": 1.342
+}
