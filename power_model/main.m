@@ -108,7 +108,8 @@ for c = 1:numel(caseIdx)
 
     % Figure: forecast and the S3 plan
     p3 = M.S3.plan;  hrs = (1:cfg.T) * cfg.dt;
-    figure; plot(hrs, fc.D, 'k', hrs, fc.W, 'b', hrs, fc.V, 'Color', [0.9 0.6 0]); hold on;
+    figure; plot(hrs, fc.D, 'k', hrs, fc.W, 'b'); hold on;
+    plot(hrs, fc.V, 'Color', [0.9 0.6 0]);      % own call: 'Color' applies to every line in a call
     plot(hrs, fc.N, 'k--', hrs, p3.Pn, 'm', hrs, p3.G, 'r', hrs, p3.Bhat, 'g');
     legend('Demand', 'Wind', 'Solar', 'Net demand', 'Nuclear', 'Gas plan', 'Battery plan', 'Location', 'eastoutside');
     xlabel('Hour'); ylabel('MW'); title(sprintf('%s: forecast and S3 plan', caseName{c})); grid on;
