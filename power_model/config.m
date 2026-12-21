@@ -32,18 +32,25 @@ cfg.batt.Emin   = 0.10;   % minimum state of charge (fraction of Emax), for batt
 cfg.batt.E0frac = 0.50;   % starting state of charge (fraction of Emax)
 
 %% Costs (system operator production costs)
-cfg.cost.nuc    = 10;     % GBP/MWh, nuclear marginal cost
-cfg.cost.gasOff = 90;     % GBP/MWh, gas cost off-peak
-cfg.cost.gasPk  = 140;    % GBP/MWh, gas cost at peak (less efficient peaking plant runs)
+cfg.cost.nuc    = 11;     % GBP/MWh, nuclear: fuel ~$11/MWh = GBP8.46 at $1.30/GBP (World Nuclear Association)
+                          % + variable O&M GBP2.62/MWh (LeighFisher for DECC, 2016)
+cfg.cost.gasOff = 84;     % GBP/MWh, gas cost off-peak. CCGT: DESNZ 2025 gas 94 p/therm,
+                          % 60.2% LHV, VOM GBP4.44 (CEPA-GHD 2025), carbon GBP41.84 UK ETS
+                          % + GBP18 CPS
+cfg.cost.gasPk  = 128;    % GBP/MWh, gas cost at peak (less efficient peaking plant runs).
+                          % OCGT: same inputs, 38.9% LHV, VOM GBP4.76
 cfg.cost.peakPeriods = 33:40;   % 16:00-20:00
 cfg.cost.R      = 5;      % GBP per MW per hour of reserve HELD (paid even if unused)
 cfg.cost.VoLL   = 6000;   % GBP/MWh, value of lost load: GB's administrative VoLL in
                           % imbalance prices since 1 Nov 2018 (Ofgem decision on BSC
                           % modification P305, 2015). Sensitivity sweep below.
-cfg.cost.curt   = 5;      % GBP/MWh, small penalty for wasted wind/solar
+cfg.cost.curt   = 36;     % GBP/MWh of wasted wind/solar. GB 2025: GBP363m curtailment
+                          % payments / 10 TWh (Montel)
 cfg.cost.refill = cfg.cost.gasOff;  % GBP/MWh, cost of refilling the battery at day end
-cfg.cost.battE  = 50;     % GBP per MWh of battery CAPACITY per day (build cost spread
-                          % over its life). Without it the search always picks the
+cfg.cost.battE  = 28;     % GBP per MWh of battery CAPACITY per day (build cost spread
+                          % over its life). BNEF 2025 turnkey $117/kWh, ~GBP90/kWh at
+                          % $1.30/GBP, 7.5% over 15 years; excludes installation, so a
+                          % lower bound. Without it the search always picks the
                           % biggest battery, because storage would be free.
 
 %% Random kicks in the OU error models
