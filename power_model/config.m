@@ -67,7 +67,7 @@ cfg.fixedBatt = [2000 2];      % S1/S2 battery: [power MW, duration h]
 cfg.fixedQ    = [0.25 0.75];   % S1/S2 battery thresholds as quantiles of the residual
 
 % Grid for S3/S4 (stochastic optimisation by grid search)
-cfg.grid.R     = 0:1000:8000;          % reserve (MW)
+cfg.grid.R     = 0:1000:14000;         % reserve (MW)
 cfg.grid.Pb    = [0 1000 2000 4000 6000 8000];   % battery power (MW)
 cfg.grid.dur   = [1 2 4 6 8];              % battery duration (h): Emax = Pb x dur
 cfg.grid.q     = [0.05 0.95; 0.10 0.90; 0.25 0.75; 0.40 0.60];  % [charge, discharge] quantiles
