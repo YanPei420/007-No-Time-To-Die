@@ -62,6 +62,78 @@ file fits in the repository: for each half-hour, the latest forecast issued
 by 09:00 the day before. That is the same rule `prepareNESO` applies, so the
 result is identical to running it on the full archive.
 
+## Baseline system and data boundary
+
+The integrated model represents a hypothetical GB electricity system
+operating over 48 half-hour periods. Its installed capacities are assumed
+scenario values. Historical NESO data supplies the demand forecasts,
+renewable capacity factors and forecast errors.
+
+The baseline uses 6 GW of nuclear capacity, 35 GW of gas, 30 GW of wind
+and 20 GW of solar. Gas has a response time constant of 0.08 hours.
+Battery charging and discharging efficiencies are both 94%.
+
+### Demand and renewable generation
+
+NESO National Demand already reflects the effect of embedded wind and
+solar generation. The model adds these quantities back to construct an
+underlying demand proxy before including renewables as explicit supply.
+
+```text
+Underlying demand = National Demand + embedded wind + embedded solar
+Modelled net demand = underlying demand - modelled wind - modelled solar
+```
+
+The same reconstruction is applied to forecasts and outturns. Historical
+embedded wind and solar capacity factors are scaled to the assumed system
+capacities. Using embedded wind as a proxy for the wider wind fleet is a
+modelling assumption.
+
+The demand forecast and outturn come from the NESO demand forecast
+performance dataset. Renewable forecasts use the latest available issue
+by 09:00 on the previous day. Forecast and outturn capacity factors use
+their respective published capacity estimates.
+
+### Historical sample
+
+The supplied data provides 362 complete 48-period days from 2 January
+to 31 December 2025. The two clock-change days are excluded.
+
+The demand, wind and solar error models are fitted to historical data.
+System capacities, operating costs, response times and operating limits
+are assumptions specified in `config.m`.
+
+### Scheduling experiment
+
+The default experiment uses 500 search scenarios and 500 independent
+evaluation scenarios, with fixed seeds 1 and 2. Strategies are compared
+on common evaluation scenarios.
+
+S1 and S2 use a fixed 2 GW / 4 GWh battery. S3 searches over reserve,
+battery size and operating thresholds. S4 also allows nuclear output
+to vary within the specified ramp and minimum-output limits.
+
+The reserve search covers 0 to 14 GW in 1 GW increments. Student-t
+innovations are used by default. The same selected plans are also
+evaluated with Gaussian innovations.
+
+The optimisation minimises expected system cost, including penalties
+for unserved energy and unresolved surplus above the configured surplus
+tolerance. Reliability is evaluated separately using loss-of-load
+probability and expected energy not served.
+
+### Relationship with the component studies
+
+The component studies in `../src/` provide historical analysis and
+independent models of demand, renewable generation, nuclear availability
+and thermal operation.
+
+The integrated model uses forecast-conditioned AR(1) scenarios, an
+aggregated gas fleet and controlled nuclear flexibility. These choices
+allow the scheduling strategies to be evaluated together. Their
+assumptions and limitations should be assessed against the component
+studies.
+
 ## Settings
 
 All parameters are in `config.m`: capacities, costs, value of lost load,

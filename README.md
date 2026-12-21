@@ -1,16 +1,44 @@
-# Modelling_and_Simulation
-Year 2 Term 1
+# Balancing cost and reliability in a low-carbon power system
 
-Raw electricity data downloaded into `data/gb/raw/` and API probes in
-`data/gb/metadata/` are local caches and are not stored in Git. The source
-catalog is in `data/gb/source_catalog.json`; `scripts/download_gb_data.py`
-downloads the Elexon archives used by the models. Processed model inputs and
-results are kept under `src/`.
+This MATLAB model compares four ways to plan electricity supply in Great Britain.
+It uses forecast errors in demand, wind and solar to simulate how much each
+plan costs and how often supply falls short on two case-study days.
 
-## Running the power system model (MATLAB)
+## Repository guide
 
-The project's model is in `power_model/`. Its [README](power_model/README.md)
-gives the steps for running it from a fresh copy of this repository: unzip
-the two data files in `data/`, then in MATLAB, from `power_model/`, run
-`prepareNESO('../data', 'gb_data.csv')` followed by `main`. Base MATLAB
-R2020b or later, no toolboxes.
+- [power_model/](power_model/README.md) contains the model and detailed instructions.
+- [data/](data/) holds the NESO inputs and a catalogue of GB electricity data.
+- [src/](src/) contains individual demand, wind, solar, nuclear and thermal generation models.
+- [scripts/](scripts/) contains the Elexon data downloader for those models.
+
+## Run the model
+
+Use MATLAB R2020b or later. No toolboxes are required.
+
+1. Unzip both archives in `data/` so `demanddata_2025.csv` and
+   `embedded_archive_2025_dayahead.csv` sit beside `1b-incentive.csv`.
+2. Set MATLAB's Current Folder to `power_model/` and run these commands in order.
+
+   ```matlab
+   prepareNESO('../data', 'gb_data.csv')
+   main
+   ```
+
+`prepareNESO` combines the three inputs into `power_model/gb_data.csv`.
+Without this file, `main` uses synthetic test data.
+
+`main` takes a few minutes. It prints comparison tables in the Command Window,
+saves plots in `power_model/figures/` and writes `power_model/results.mat`.
+
+## Sensitivity checks
+
+`main` runs both checks automatically. In `config.m`, `cfg.VoLLsweep` sets the
+values of lost load (VoLL) used to repeat the strategy search. `cfg.noise`
+selects the noise used to choose plans (Student-t by default). The model
+then evaluates the same plans with both Student-t and normal noise.
+
+## NESO data sources
+
+- [Day Ahead Half Hourly Demand Forecast Performance](https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance/day_ahead_half_hourly_demand_forecast_performance)
+- [Historic Demand Data 2025](https://www.neso.energy/data-portal/historic-demand-data/historic_demand_data_2025)
+- [Embedded Solar and Wind Forecast Archive 2025](https://www.neso.energy/data-portal/embedded-wind-and-solar-forecasts/embedded_solar_and_wind_forecast_archive_2025)
