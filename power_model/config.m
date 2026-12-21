@@ -52,7 +52,7 @@ cfg.noise = 't';          % 't' = Student-t kicks with degrees of freedom fitted
                           % main.m also re-runs the final plans with the other choice.
 
 %% Monte Carlo
-cfg.Nsearch   = 200;      % scenarios used to choose plans (grid search)
+cfg.Nsearch   = 500;      % scenarios used to choose plans (grid search)
 cfg.Neval     = 500;      % fresh scenarios used to report results
 cfg.seedSearch = 1;       % scenario set 1 (search)
 cfg.seedEval   = 2;       % scenario set 2 (evaluation) - never the same as search
