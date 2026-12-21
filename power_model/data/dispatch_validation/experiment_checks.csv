@@ -1,0 +1,125 @@
+experiment,check,unit,expected,simulated,absError,tolerance,pass
+E1 zero error,power balance,MW,0,0,0,1e-06,1
+E1 zero error,battery energy recursion,MWh,0,1.13686837721616e-13,1.13686837721616e-13,1e-06,1
+E1 zero error,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E1 zero error,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E1 zero error,|B| <= Pb,MW,0,0,0,1e-06,1
+E1 zero error,Pg >= Gmin,MW,0,0,0,1e-06,1
+E1 zero error,Pg <= Gmax,MW,0,0,0,1e-06,1
+E1 zero error,Pg <= G + R,MW,0,0,0,1e-06,1
+E1 zero error,C <= W + V,MW,0,0,0,1e-06,1
+E1 zero error,no shortfall and surplus together,periods,0,0,0,0,1
+E1 zero error,max |Pg - G|,MW,0,0,0,1e-06,1
+E1 zero error,max |B - Bhat|,MW,0,2.17436787726339e-13,2.17436787726339e-13,1e-06,1
+E1 zero error,max |E - Ehat|,MWh,0,1.13686837721616e-13,1.13686837721616e-13,1e-06,1
+E1 zero error,unserved energy,MWh,0,0,0,1e-06,1
+E2 gas step up,power balance,MW,0,0,0,1e-06,1
+E2 gas step up,battery energy recursion,MWh,0,0,0,1e-06,1
+E2 gas step up,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E2 gas step up,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E2 gas step up,|B| <= Pb,MW,0,0,0,1e-06,1
+E2 gas step up,Pg >= Gmin,MW,0,0,0,1e-06,1
+E2 gas step up,Pg <= Gmax,MW,0,0,0,1e-06,1
+E2 gas step up,Pg <= G + R,MW,0,0,0,1e-06,1
+E2 gas step up,C <= W + V,MW,0,0,0,1e-06,1
+E2 gas step up,no shortfall and surplus together,periods,0,0,0,0,1
+E2 gas step up,max |Pg - closed form|,MW,0,0,0,1e-06,1
+E2 gas step up,first-period average vs ode45,MW,840.308872811797,840.308872661797,1.50000118992466e-07,0.001,1
+E2 gas step up,unserved energy = lag deficit,MWh,80,79.9999999999982,1.81898940354586e-12,1e-06,1
+E3 gas step down,power balance,MW,0,0,0,1e-06,1
+E3 gas step down,battery energy recursion,MWh,0,0,0,1e-06,1
+E3 gas step down,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E3 gas step down,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E3 gas step down,|B| <= Pb,MW,0,0,0,1e-06,1
+E3 gas step down,Pg >= Gmin,MW,0,0,0,1e-06,1
+E3 gas step down,Pg <= Gmax,MW,0,0,0,1e-06,1
+E3 gas step down,Pg <= G + R,MW,0,0,0,1e-06,1
+E3 gas step down,C <= W + V,MW,0,0,0,1e-06,1
+E3 gas step down,no shortfall and surplus together,periods,0,0,0,0,1
+E3 gas step down,max |Pg - closed form|,MW,0,0,0,1e-06,1
+E3 gas step down,curtailed energy = lag surplus,MWh,80,79.9999999999982,1.81898940354586e-12,1e-06,1
+E4 reserve limit,power balance,MW,0,0,0,1e-06,1
+E4 reserve limit,battery energy recursion,MWh,0,0,0,1e-06,1
+E4 reserve limit,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E4 reserve limit,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E4 reserve limit,|B| <= Pb,MW,0,0,0,1e-06,1
+E4 reserve limit,Pg >= Gmin,MW,0,0,0,1e-06,1
+E4 reserve limit,Pg <= Gmax,MW,0,0,0,1e-06,1
+E4 reserve limit,Pg <= G + R,MW,0,0,0,1e-06,1
+E4 reserve limit,C <= W + V,MW,0,0,0,1e-06,1
+E4 reserve limit,no shortfall and surplus together,periods,0,0,0,0,1
+E4 reserve limit,max |Pg - (G + R step)|,MW,0,0,0,1e-06,1
+E4 reserve limit,final-period unserved,MW,1000,1000,0,1e-06,1
+E5 gas floor,power balance,MW,0,0,0,1e-06,1
+E5 gas floor,battery energy recursion,MWh,0,0,0,1e-06,1
+E5 gas floor,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E5 gas floor,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E5 gas floor,|B| <= Pb,MW,0,0,0,1e-06,1
+E5 gas floor,Pg >= Gmin,MW,0,0,0,1e-06,1
+E5 gas floor,Pg <= Gmax,MW,0,0,0,1e-06,1
+E5 gas floor,Pg <= G + R,MW,0,0,0,1e-06,1
+E5 gas floor,C <= W + V,MW,0,0,0,1e-06,1
+E5 gas floor,no shortfall and surplus together,periods,0,0,0,0,1
+E5 gas floor,max |Pg - (G - (G-Gmin) step)|,MW,0,0,0,1e-06,1
+E5 gas floor,final-period curtailment,MW,1500,1500,0,1e-06,1
+E6 battery covers lag,power balance,MW,0,0,0,1e-06,1
+E6 battery covers lag,battery energy recursion,MWh,0,4.30558662009524e-13,4.30558662009524e-13,1e-06,1
+E6 battery covers lag,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E6 battery covers lag,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E6 battery covers lag,|B| <= Pb,MW,0,0,0,1e-06,1
+E6 battery covers lag,Pg >= Gmin,MW,0,0,0,1e-06,1
+E6 battery covers lag,Pg <= Gmax,MW,0,0,0,1e-06,1
+E6 battery covers lag,Pg <= G + R,MW,0,0,0,1e-06,1
+E6 battery covers lag,C <= W + V,MW,0,0,0,1e-06,1
+E6 battery covers lag,no shortfall and surplus together,periods,0,0,0,0,1
+E6 battery covers lag,unserved energy,MWh,0,0,0,1e-06,1
+E6 battery covers lag,max |B - lag deficit|,MW,0,5.6843418860808e-14,5.6843418860808e-14,1e-06,1
+E6 battery covers lag,energy drawn = dt sum(B)/etaD,MWh,85.1063829787235,85.1063829787236,8.5265128291212e-14,1e-06,1
+E6 battery covers lag,terminal refill cost,GBP,7605.25124490721,7605.25124490634,8.76752892509103e-10,0.0264568852512449,1
+E6 battery covers lag,total cost from components,GBP,26456885.2512449,26456885.2512449,0,0.0264568852512449,1
+E7 empty battery,power balance,MW,0,0,0,1e-06,1
+E7 empty battery,battery energy recursion,MWh,0,0,0,1e-06,1
+E7 empty battery,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E7 empty battery,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E7 empty battery,|B| <= Pb,MW,0,0,0,1e-06,1
+E7 empty battery,Pg >= Gmin,MW,0,0,0,1e-06,1
+E7 empty battery,Pg <= Gmax,MW,0,0,0,1e-06,1
+E7 empty battery,Pg <= G + R,MW,0,0,0,1e-06,1
+E7 empty battery,C <= W + V,MW,0,0,0,1e-06,1
+E7 empty battery,no shortfall and surplus together,periods,0,0,0,0,1
+E7 empty battery,max |Pg - (G + Bhat step)|,MW,0,0,0,1e-06,1
+E7 empty battery,unserved energy = lag deficit,MWh,80,79.9999999999982,1.81898940354586e-12,1e-06,1
+E8 full battery,power balance,MW,0,0,0,1e-06,1
+E8 full battery,battery energy recursion,MWh,0,0,0,1e-06,1
+E8 full battery,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E8 full battery,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E8 full battery,|B| <= Pb,MW,0,0,0,1e-06,1
+E8 full battery,Pg >= Gmin,MW,0,0,0,1e-06,1
+E8 full battery,Pg <= Gmax,MW,0,0,0,1e-06,1
+E8 full battery,Pg <= G + R,MW,0,0,0,1e-06,1
+E8 full battery,C <= W + V,MW,0,0,0,1e-06,1
+E8 full battery,no shortfall and surplus together,periods,0,0,0,0,1
+E8 full battery,max |Pg - (G - |Bhat| step)|,MW,0,0,0,1e-06,1
+E8 full battery,curtailed energy = lag surplus,MWh,80,79.9999999999982,1.81898940354586e-12,1e-06,1
+E9 boundary,power balance,MW,0,0,0,1e-06,1
+E9 boundary,battery energy recursion,MWh,0,0,0,1e-06,1
+E9 boundary,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E9 boundary,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E9 boundary,|B| <= Pb,MW,0,0,0,1e-06,1
+E9 boundary,Pg >= Gmin,MW,0,0,0,1e-06,1
+E9 boundary,Pg <= Gmax,MW,0,0,0,1e-06,1
+E9 boundary,Pg <= G + R,MW,0,0,0,1e-06,1
+E9 boundary,C <= W + V,MW,0,0,0,1e-06,1
+E9 boundary,no shortfall and surplus together,periods,0,0,0,0,1
+E10 settling into limit,power balance,MW,0,0,0,1e-06,1
+E10 settling into limit,battery energy recursion,MWh,0,4.2632564145606e-14,4.2632564145606e-14,1e-06,1
+E10 settling into limit,state of charge >= Emin,MWh,0,0,0,1e-06,1
+E10 settling into limit,state of charge <= Emax,MWh,0,0,0,1e-06,1
+E10 settling into limit,|B| <= Pb,MW,0,0,0,1e-06,1
+E10 settling into limit,Pg >= Gmin,MW,0,0,0,1e-06,1
+E10 settling into limit,Pg <= Gmax,MW,0,0,0,1e-06,1
+E10 settling into limit,Pg <= G + R,MW,0,0,0,1e-06,1
+E10 settling into limit,C <= W + V,MW,0,0,0,1e-06,1
+E10 settling into limit,no shortfall and surplus together,periods,0,0,0,0,1
+E10 settling into limit,period-25 battery = -(gas excess),MW,-319.382254676407,-319.382254676407,1.13686837721616e-13,1e-06,1
+E10 settling into limit,curtailed energy,MWh,0,0,0,1e-06,1

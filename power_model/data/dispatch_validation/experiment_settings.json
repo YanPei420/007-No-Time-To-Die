@@ -1,0 +1,1 @@
+{"tauHours":0.08,"dtHours":0.5,"periods":48,"etaC":0.94,"etaD":0.94,"EminFraction":0.1,"GminMW":0,"GmaxMW":35000,"nuclearMW":6000,"tolerances":{"powerMW":1E-6,"energyMWh":1E-6,"closedMW":1E-6,"odeMW":0.001,"costRel":1E-9},"randomNumbers":"none","matlabVersion":"25.2.0.3123386 (R2025b) Update 3"}

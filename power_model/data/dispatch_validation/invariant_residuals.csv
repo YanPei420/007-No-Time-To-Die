@@ -1,0 +1,11 @@
+experiment,powerBalanceMW,energyRecursionMWh,belowEminMWh,aboveEmaxMWh,batteryOverPbMW,gasBelowGminMW,gasAboveGmaxMW,gasAboveReserveMW,curtailmentOverRenewablesMW,simultaneousShortSurplus
+E1 zero error,0,1.13686837721616e-13,0,0,0,0,0,0,0,0
+E2 gas step up,0,0,0,0,0,0,0,0,0,0
+E3 gas step down,0,0,0,0,0,0,0,0,0,0
+E4 reserve limit,0,0,0,0,0,0,0,0,0,0
+E5 gas floor,0,0,0,0,0,0,0,0,0,0
+E6 battery covers lag,0,4.30558662009524e-13,0,0,0,0,0,0,0,0
+E7 empty battery,0,0,0,0,0,0,0,0,0,0
+E8 full battery,0,0,0,0,0,0,0,0,0,0
+E9 boundary,0,0,0,0,0,0,0,0,0,0
+E10 settling into limit,0,4.2632564145606e-14,0,0,0,0,0,0,0,0
