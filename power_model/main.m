@@ -180,19 +180,25 @@ v = validateGasODE(cfg);
 fprintf('\nGas lag ODE check: exact avg %.3f vs ode45 %.3f MW (max error %.2g)\n', ...
     v.exactAvg, v.odeAvg, v.maxErr);
 
-%% 8b. Extension A: xenon (S4 on case 2, with and without xenon)
-fc = results(end).fc;  th = results(end).M.S4.theta;
-if th.alpha >= 1, th.alpha = min(cfg.grid.alpha); end   % show a flex case
-cfgX = cfg;  cfgX.xe.use = true;
-pNo = makePlan(fc, th, cfg);  pXe = makePlan(fc, th, cfgX);
+%% 8b. Extension A: xenon demo (cut nuclear at midday, then try to return to full power)
+alphaX = min(cfg.grid.alpha);  hrs = (1:cfg.T) * cfg.dt;
+target = ones(1, cfg.T);  target(hrs > 10 & hrs <= 17) = alphaX;   % low 10:00-17:00
+Pdemo = cfg.nuc.Pcap * ones(1, cfg.T);
+for t = 2:cfg.T                                                    % same ramp limit as S4
+    Pdemo(t) = cfg.nuc.Pcap * clamp(target(t), Pdemo(t-1) / cfg.nuc.Pcap - cfg.nuc.ramp, ...
+                                               Pdemo(t-1) / cfg.nuc.Pcap + cfg.nuc.ramp);
+end
+[Pxe, Xx, Ix] = xenonLimit(Pdemo, cfg);
 figure; subplot(2, 1, 1);
-plot(hrs, pNo.Pn, 'b', hrs, pXe.Pn, 'r--'); grid on; ylabel('Nuclear (MW)');
-legend('Band + ramp only', 'With xenon limit'); title('Extension A: xenon limits nuclear recovery');
-subplot(2, 1, 2); plot((0:cfg.T) * cfg.dt, pXe.X, 'r', (0:cfg.T) * cfg.dt, pXe.I, 'k'); grid on;
-legend('Xenon X', 'Iodine I'); xlabel('Hour'); ylabel('Fraction of equilibrium');
+plot(hrs, Pdemo, 'b', hrs, Pxe, 'r--', 'LineWidth', 1.2); grid on; ylabel('Nuclear (MW)');
+ylim([0.95 * alphaX 1.05] * cfg.nuc.Pcap);  xlim([0 24]);
+legend('Ramp limit only', 'With xenon limit', 'Location', 'southwest');
+title('Extension A: xenon delays the return to full power after a midday cut');
+subplot(2, 1, 2); plot((0:cfg.T) * cfg.dt, Xx, 'r', (0:cfg.T) * cfg.dt, Ix, 'k'); grid on;
+xlim([0 24]);  legend('Xenon X', 'Iodine I', 'Location', 'southwest'); xlabel('Hour'); ylabel('Fraction of equilibrium');
 print(fullfile(figDir, 'xenon.png'), '-dpng');
-fprintf('Xenon: peak X = %.2f, nuclear energy lost to xenon = %.0f MWh\n', ...
-    max(pXe.X), sum(pNo.Pn - pXe.Pn) * cfg.dt);
+fprintf('Xenon demo (nuclear cut to %.0f%% from 10:00 to 17:00): peak X = %.2f, energy lost to xenon = %.0f MWh\n', ...
+    100 * alphaX, max(Xx), sum(Pdemo - Pxe) * cfg.dt);
 
 %% 8c. Extension B: swing equation at the lowest-inertia half-hour (S3, case 2)
 % Inertia from spinning plants only (wind and solar add almost none):
