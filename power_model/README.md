@@ -74,6 +74,10 @@ scenario counts, the search grid, and switches for the extensions.
   xenon comparison figure.
 - If the search prints "Best plan is on the edge of the grid", widen that
   range in `cfg.grid`.
+- Forecast-error kicks: `cfg.noise = 't'` (default) uses Student-t kicks
+  whose degrees of freedom match the heavy tails of the fitted residuals;
+  `'normal'` uses Gaussian kicks. `main` also re-runs the final plans with
+  the other choice and prints both.
 - Random seeds are fixed (`cfg.seedSearch`, `cfg.seedEval`), so every run
   gives the same numbers.
 

@@ -44,6 +44,11 @@ cfg.cost.battE  = 50;     % GBP per MWh of battery CAPACITY per day (build cost 
                           % over its life). Without it the search always picks the
                           % biggest battery, because storage would be free.
 
+%% Random kicks in the OU error models
+cfg.noise = 't';          % 't' = Student-t kicks with degrees of freedom fitted to the
+                          % residuals' heavy tails; 'normal' = Gaussian kicks.
+                          % main.m also re-runs the final plans with the other choice.
+
 %% Monte Carlo
 cfg.Nsearch   = 200;      % scenarios used to choose plans (grid search)
 cfg.Neval     = 500;      % fresh scenarios used to report results

@@ -14,7 +14,8 @@ function fit = fitOU(E, use, dt)
 % Returns a, b, c, mu = c/(1-a), lambda = -ln(a)/dt,
 % sigma = b sqrt(2 lambda / (1 - a^2)), standard errors of a and c,
 % the standardised residuals xi (days x 48, NaN where unused) and the
-% stationary standard deviation sd = b / sqrt(1 - a^2).
+% stationary standard deviation sd = b / sqrt(1 - a^2), the residuals' excess
+% kurtosis and the Student-t degrees of freedom nu that match it.
 
 x = E(:, 1:end-1);  y = E(:, 2:end);
 ok = use(:, 1:end-1) & use(:, 2:end) & ~isnan(x) & ~isnan(y);
@@ -38,6 +39,13 @@ fit.mu     = fit.c / (1 - fit.a);
 fit.lambda = -log(fit.a) / dt;
 fit.sigma  = b * sqrt(2 * fit.lambda / (1 - fit.a^2));
 fit.sd     = b / sqrt(1 - fit.a^2);
+
+% Heavy tails: excess kurtosis of the standardised residuals. A Student-t
+% with nu degrees of freedom has excess kurtosis 6 / (nu - 4), so
+% nu = 4 + 6 / kurtosis. Normal residuals (kurtosis <= 0) give nu = Inf.
+z = res / b;
+fit.kurt = mean(z.^4) - 3;
+if fit.kurt > 0, fit.nu = 4 + 6 / fit.kurt; else, fit.nu = Inf; end
 
 xi = nan(size(E));
 tmp = nan(size(x)); tmp(ok) = res / b;

@@ -33,14 +33,15 @@ end
 F = fitAllErrors(data, cfg);
 src = {'Demand', 'Wind', 'Solar'};  fits = {F.D, F.W, F.V};
 fprintf('\n=== OU / AR(1) fits (MW of the modelled system) ===\n');
-fprintf('%-7s %7s %8s %9s %9s %9s %8s\n', 'Source', 'a', 'b', 'mu', 'lambda/h', 'sigma', 'KS p');
+fprintf('%-7s %7s %8s %9s %9s %9s %8s %8s %6s\n', 'Source', 'a', 'b', 'mu', 'lambda/h', 'sigma', 'KS p', 'ex.kurt', 'nu');
 for i = 1:3
     f = fits{i};
     [~, pks] = ksNormal(f.xi(~isnan(f.xi)));
     fits{i}.pKS = pks;
-    fprintf('%-7s %7.3f %8.1f %9.1f %9.3f %9.1f %8.3f\n', src{i}, f.a, f.b, f.mu, f.lambda, f.sigma, pks);
+    fprintf('%-7s %7.3f %8.1f %9.1f %9.3f %9.1f %8.3f %8.2f %6.1f\n', src{i}, f.a, f.b, f.mu, f.lambda, f.sigma, pks, f.kurt, f.nu);
 end
 fprintf('(solar b, mu, sigma are per unit of g(t), i.e. at the midday peak)\n');
+fprintf('Scenario kicks: %s (nu = Student-t degrees of freedom matching the excess kurtosis)\n', cfg.noise);
 fprintf('Residual correlation [D W V]:\n'); disp(round(F.Sigma * 1000) / 1000);
 
 figure; for i = 1:3
@@ -72,8 +73,8 @@ for c = 1:numel(caseIdx)
     fprintf('\n=== Case %d: %s (%d) ===\n', c, caseName{c}, fc.date);
 
     %% 4. Scenarios: one set to search, a fresh set to evaluate
-    scS = genScenarios(fc, F, cfg.Nsearch, cfg.seedSearch);
-    scE = genScenarios(fc, F, cfg.Neval,   cfg.seedEval);
+    scS = genScenarios(fc, F, cfg.Nsearch, cfg.seedSearch, cfg.noise);
+    scE = genScenarios(fc, F, cfg.Neval,   cfg.seedEval,   cfg.noise);
 
     %% 5. Strategies
     M = struct();  J = zeros(cfg.Neval, 4);
@@ -113,6 +114,24 @@ for c = 1:numel(caseIdx)
     r = pairedTest(J(:, 4), J(:, 3));
     fprintf('  S4 - S3: %+8.0f +/- %6.0f GBP/day, %s p = %.2g\n', r.meanDiff, r.ciDiff, r.test, r.p);
     M.S4.vsS3 = r;
+
+    % Heavy tails: run the same final plans on scenarios with the other kind of
+    % kick (same seed, so the same underlying random numbers). A normal model
+    % that understates extreme errors shows up here as lower LOLP and EENS.
+    if strcmp(cfg.noise, 't'), other = 'normal'; else, other = 't'; end
+    scO = genScenarios(fc, F, cfg.Neval, cfg.seedEval, other);
+    fprintf('Same plans, %s kicks vs %s kicks:\n', cfg.noise, other);
+    fprintf('%-4s | %21s | %21s | %21s\n', 'Str', 'cost kGBP (main/other)', 'LOLP (main/other)', 'EENS MWh/d (main/other)');
+    noiseCmp = zeros(4, 6);
+    for k = 1:4
+        m = M.(strategies{k});
+        outO = simulateDay(m.plan, scO, cfg);
+        mO = metrics(outO, costOfDay(outO, m.plan, cfg), cfg);
+        noiseCmp(k, :) = [m.Jmean mO.Jmean m.LOLP mO.LOLP m.EENS mO.EENS];
+        fprintf('%-4s | %9.0f / %9.0f | %9.4f / %9.4f | %9.0f / %9.0f\n', strategies{k}, ...
+            m.Jmean / 1e3, mO.Jmean / 1e3, m.LOLP, mO.LOLP, m.EENS, mO.EENS);
+    end
+    M.noiseCompare = noiseCmp;  M.noiseOther = other;
 
     % Figure: forecast and the S3 plan
     p3 = M.S3.plan;  hrs = (1:cfg.T) * cfg.dt;
