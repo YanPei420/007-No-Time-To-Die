@@ -86,7 +86,7 @@ for i = 1:numel(emb)
     if ~isempty(issueCol)
         % Several forecasts exist per half-hour (issued hourly up to 14 days
         % ahead). Day-ahead = the latest one issued by 09:00 on the day before.
-        issued = datetime(T.(issueCol));
+        issued = toDatetime(T.(issueCol));
         target = datetime(num2str(c.date), 'InputFormat', 'yyyyMMdd');
         gate   = target - days(1) + hours(9);
         keep   = issued <= gate;
@@ -139,6 +139,26 @@ if required
 end
 end
 
+function dt = toDatetime(x)
+% Forecast issue times in any common NESO format -> datetime (time zone dropped).
+if isdatetime(x), dt = x; dt.TimeZone = ''; return; end
+if isnumeric(x), x = string(num2str(x(:), '%.0f')); end
+s = strtrim(string(x));
+s = regexprep(s, '(Z|[+-]\d\d:?\d\d)$', '');   % drop "Z" or "+00:00"
+s = regexprep(s, '\.\d+$', '');                % drop fractions of a second
+s = strrep(s, 'T', ' ');                       % ISO "2025-01-01T05:00:00"
+fmts = {'yyyy-MM-dd HH:mm:ss', 'yyyy-MM-dd HH:mm', 'dd/MM/yyyy HH:mm:ss', ...
+        'dd/MM/yyyy HH:mm', 'dd-MMM-yyyy HH:mm:ss', 'yyyyMMddHHmm', 'yyyyMMddHHmmss', 'yyyy-MM-dd'};
+for k = 1:numel(fmts)
+    try
+        dt = datetime(s, 'InputFormat', fmts{k}, 'Locale', 'en_GB');
+        if ~any(isnat(dt(~ismissing(s)))), return; end
+    catch
+    end
+end
+error('Could not read forecast issue times such as "%s".', s(1));
+end
+
 function d = toDateNum(x)
 % Any NESO date format -> yyyymmdd number.
 if ~isdatetime(x)
@@ -147,7 +167,8 @@ if ~isdatetime(x)
     ok = false;
     for k = 1:numel(fmts)
         try
-            x = datetime(x, 'InputFormat', fmts{k}); ok = true; break
+            y = datetime(x, 'InputFormat', fmts{k}, 'Locale', 'en_GB');
+            if ~any(isnat(y(~ismissing(x)))), x = y; ok = true; break, end
         catch
         end
     end

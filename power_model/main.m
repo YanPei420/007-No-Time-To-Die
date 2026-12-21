@@ -14,7 +14,8 @@
 
 clear; close all; clc;
 cfg = config();
-if ~exist('figures', 'dir'), mkdir('figures'); end
+figDir = fullfile(pwd, 'figures');            % full path: exist('figures','dir') can be
+if ~isfolder(figDir), mkdir(figDir); end      % fooled by a 'figures' folder elsewhere on the path
 set(0, 'DefaultFigureVisible', 'off');     % figures are saved, not shown
 
 %% 1. Data
@@ -50,7 +51,7 @@ figure; for i = 1:3
     plot(zq, xi, '.', zq, zq, 'k-'); grid on;
     title(sprintf('%s residuals', src{i})); xlabel('Normal quantile'); ylabel('Residual quantile');
 end
-print('figures/qq_residuals.png', '-dpng');
+print(fullfile(figDir, 'qq_residuals.png'), '-dpng');
 
 %% 3. Case-study days
 if isempty(cfg.caseDates)
@@ -111,7 +112,7 @@ for c = 1:numel(caseIdx)
     plot(hrs, fc.N, 'k--', hrs, p3.Pn, 'm', hrs, p3.G, 'r', hrs, p3.Bhat, 'g');
     legend('Demand', 'Wind', 'Solar', 'Net demand', 'Nuclear', 'Gas plan', 'Battery plan', 'Location', 'eastoutside');
     xlabel('Hour'); ylabel('MW'); title(sprintf('%s: forecast and S3 plan', caseName{c})); grid on;
-    print(sprintf('figures/case%d_plan.png', c), '-dpng');
+    print(fullfile(figDir, sprintf('case%d_plan.png', c)), '-dpng');
 
     % Figure: cost distributions
     figure; hold on;
@@ -119,7 +120,7 @@ for c = 1:numel(caseIdx)
     for k = 1:4, hc = histc(J(:, k), edges); plot(edges / 1e3, hc, 'LineWidth', 1.5); end
     legend(strategies); xlabel('Daily cost (kGBP)'); ylabel('Scenarios'); grid on;
     title(sprintf('%s: cost distribution by strategy', caseName{c}));
-    print(sprintf('figures/case%d_costs.png', c), '-dpng');
+    print(fullfile(figDir, sprintf('case%d_costs.png', c)), '-dpng');
 
     %% 6. VoLL sensitivity: does the ranking change with the value of lost load?
     fprintf('VoLL sensitivity (mean cost kGBP/day; best strategy; its R):\n');
@@ -141,7 +142,7 @@ for c = 1:numel(caseIdx)
     figure; plot(cfg.VoLLsweep, sweep / 1e3, 'o-', 'LineWidth', 1.5); grid on;
     legend(strategies); xlabel('VoLL (GBP/MWh)'); ylabel('Mean daily cost (kGBP)');
     title(sprintf('%s: VoLL sensitivity', caseName{c}));
-    print(sprintf('figures/case%d_voll.png', c), '-dpng');
+    print(fullfile(figDir, sprintf('case%d_voll.png', c)), '-dpng');
 
     %% 7. Monte Carlo convergence: CI half-width of S3 cost vs N
     Ns = round(logspace(1, log10(cfg.Neval), 15));
@@ -149,7 +150,7 @@ for c = 1:numel(caseIdx)
     figure; loglog(Ns, hw / 1e3, 'o-', Ns, hw(end) / 1e3 * sqrt(Ns(end) ./ Ns), 'k--'); grid on;
     legend('95% CI half-width', '1/sqrt(N) reference'); xlabel('Scenarios N'); ylabel('kGBP');
     title(sprintf('%s: Monte Carlo convergence (S3 cost)', caseName{c}));
-    print(sprintf('figures/case%d_convergence.png', c), '-dpng');
+    print(fullfile(figDir, sprintf('case%d_convergence.png', c)), '-dpng');
 
     results(c).name = caseName{c};  results(c).date = fc.date;
     results(c).M = M;  results(c).J = J;  results(c).fc = fc;
@@ -170,7 +171,7 @@ plot(hrs, pNo.Pn, 'b', hrs, pXe.Pn, 'r--'); grid on; ylabel('Nuclear (MW)');
 legend('Band + ramp only', 'With xenon limit'); title('Extension A: xenon limits nuclear recovery');
 subplot(2, 1, 2); plot((0:cfg.T) * cfg.dt, pXe.X, 'r', (0:cfg.T) * cfg.dt, pXe.I, 'k'); grid on;
 legend('Xenon X', 'Iodine I'); xlabel('Hour'); ylabel('Fraction of equilibrium');
-print('figures/xenon.png', '-dpng');
+print(fullfile(figDir, 'xenon.png'), '-dpng');
 fprintf('Xenon: peak X = %.2f, nuclear energy lost to xenon = %.0f MWh\n', ...
     max(pXe.X), sum(pNo.Pn - pXe.Pn) * cfg.dt);
 
@@ -197,7 +198,7 @@ yline_ = @(y) plot([0 cfg.sw.tEnd], [y y], 'k:');  yline_(49.5);
 legend('H = 6 s', 'H = 4 s', 'H = 2 s', sprintf('Case 2, H = %.1f s, with battery', Hmin), '49.5 Hz limit');
 xlabel('Seconds after the trip'); ylabel('Frequency (Hz)'); grid on;
 title('Extension B: frequency after a sudden loss');
-print('figures/swing.png', '-dpng');
+print(fullfile(figDir, 'swing.png'), '-dpng');
 
 save('results.mat', 'results', 'F', 'cfg', 'synthetic');
 if synthetic, fprintf('\n*** These results come from SYNTHETIC test data. Do not report them. ***\n'); end

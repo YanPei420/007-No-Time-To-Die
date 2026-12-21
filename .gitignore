@@ -5,3 +5,12 @@
 # Python bytecode is generated locally.
 __pycache__/
 *.pyc
+
+# Unzipped data and generated model outputs.
+/data/demanddata_2025.csv
+/data/embedded_archive_2025_dayahead.csv
+/data/__MACOSX/
+/power_model/gb_data.csv
+/power_model/gb_data_synthetic.csv
+/power_model/results.mat
+/power_model/figures/
