@@ -33,6 +33,10 @@ for t = 1:T
     % (b)
     du = clamp(gap, -(plan.G(t) - cfg.gas.Gmin), plan.R);
     % (c) gas lag ODE on the unplanned part, exact solution
+    % Scheduled setpoint changes are anticipated. At each settlement boundary,
+    % constrain the carried correction so actual gas stays within fleet limits.
+    dg = clamp(dg, cfg.gas.Gmin - plan.G(t), ...
+                   cfg.gas.Gmax - plan.G(t));
     dgBar = du + (dg - du) * lagA;        % average over the half-hour
     dg    = du + (dg - du) * lagE;        % value at the end of the half-hour
     Pbar  = plan.G(t) + dgBar;
