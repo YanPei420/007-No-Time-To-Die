@@ -56,10 +56,11 @@ cfg.cost.battP  = 13;     % GBP per MW of battery POWER per day
                           % Without it the search always picks the biggest battery,
                           % because storage would be free.
 
-%% Random kicks in the OU error models
-cfg.noise = 't';          % 't' = Student-t kicks with degrees of freedom fitted to the
-                          % residuals' heavy tails; 'normal' = Gaussian kicks.
-                          % main.m also re-runs the final plans with the other choice.
+%% Forecast-error model
+cfg.meanMethod = 'sample'; % Direct mean of historical forecast errors
+cfg.noise = 'normal';      % B1: Gaussian innovations
+                           % B2: Student-t sensitivity using 't'
+                           % main.m evaluates the same plans under both laws.
 
 %% Monte Carlo
 cfg.Nsearch   = 500;      % scenarios used to choose plans (grid search)

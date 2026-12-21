@@ -113,9 +113,10 @@ S1 and S2 use a fixed 2 GW / 4 GWh battery. S3 searches over reserve,
 battery size and operating thresholds. S4 also allows nuclear output
 to vary within the specified ramp and minimum-output limits.
 
-The reserve search covers 0 to 14 GW in 1 GW increments. Student-t
-innovations are used by default. The same selected plans are also
-evaluated with Gaussian innovations.
+The reserve search covers 0 to 14 GW in 1 GW increments. By default the
+model estimates bias directly from historical errors and uses Gaussian
+innovations (B1). It evaluates the same plans with Student-t innovations
+(B2) to check sensitivity to heavy tails. See the [validation study](data/error_validation/README.md).
 
 The optimisation minimises expected system cost, including penalties
 for unserved energy and unresolved surplus above the configured surplus
@@ -146,10 +147,11 @@ scenario counts, the search grid, and switches for the extensions.
   xenon comparison figure.
 - If the search prints "Best plan is on the edge of the grid", widen that
   range in `cfg.grid`.
-- Forecast-error kicks: `cfg.noise = 't'` (default) uses Student-t kicks
-  whose degrees of freedom match the heavy tails of the fitted residuals;
-  `'normal'` uses Gaussian kicks. `main` also re-runs the final plans with
-  the other choice and prints both.
+- `cfg.meanMethod = 'sample'` uses the mean of eligible errors. Set it to
+  `'intercept'` for the regression estimate. With `cfg.noise = 'normal'`,
+  the search uses Gaussian innovations. Setting it to `'t'` switches the
+  search to Student-t. In either case, `main` also tests the selected
+  plans with the other distribution without repeating the search.
 - Random seeds are fixed (`cfg.seedSearch`, `cfg.seedEval`), so every run
   gives the same numbers.
 

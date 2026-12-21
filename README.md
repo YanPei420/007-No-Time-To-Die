@@ -33,9 +33,10 @@ saves plots in `power_model/figures/` and writes `power_model/results.mat`.
 ## Sensitivity checks
 
 `main` runs both checks automatically. In `config.m`, `cfg.VoLLsweep` sets the
-values of lost load (VoLL) used to repeat the strategy search. `cfg.noise`
-selects the noise used to choose plans (Student-t by default). The model
-then evaluates the same plans with both Student-t and normal noise.
+values of lost load (VoLL) used to repeat the strategy search. By default,
+the model estimates forecast bias directly from historical errors and uses
+Gaussian innovations (B1). It evaluates the same plans with Student-t
+innovations (B2) to check sensitivity to heavy tails.
 
 ## NESO data sources
 

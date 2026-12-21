@@ -30,7 +30,8 @@ else
 end
 
 %% 2. Fit the OU error models (statistics)
-F = fitAllErrors(data, cfg);
+F = fitAllErrors(data, cfg, cfg.meanMethod);
+fprintf('OU mean estimator: %s\n', cfg.meanMethod);
 src = {'Demand', 'Wind', 'Solar'};  fits = {F.D, F.W, F.V};
 fprintf('\n=== OU / AR(1) fits (MW of the modelled system) ===\n');
 fprintf('%-7s %7s %8s %9s %9s %9s %8s %8s %6s\n', 'Source', 'a', 'b', 'mu', 'lambda/h', 'sigma', 'KS p', 'ex.kurt', 'nu');
