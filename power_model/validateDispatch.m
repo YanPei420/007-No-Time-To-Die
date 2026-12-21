@@ -227,7 +227,8 @@ peak = false(1, T);  peak(c.peakPeriods) = true;
 gasCost = sum(out.Pg(~peak)) * c.gasOff + sum(out.Pg(peak)) * c.gasPk;
 J = dt * (c.nuc * sum(plan.Pn) + gasCost + c.R * plan.R * T + c.VoLL * sum(out.S) ...
     + c.curt * sum(out.C) + c.VoLL * sum(max(0, out.over - cfg.overTol))) ...
-    + max(0, plan.E0 - out.E(end)) / cfg.batt.etaC * c.refill + c.battE * plan.Emax;
+    + max(0, plan.E0 - out.E(end)) / cfg.batt.etaC * c.refill + c.battE * plan.Emax ...
+    + c.battP * plan.Pb;
 end
 
 function plotFigures(outDir, stepT, lagT, emptyT)

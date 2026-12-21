@@ -75,8 +75,8 @@ E6 battery covers lag,no shortfall and surplus together,periods,0,0,0,0,1
 E6 battery covers lag,unserved energy,MWh,0,0,0,1e-06,1
 E6 battery covers lag,max |B - lag deficit|,MW,0,5.6843418860808e-14,5.6843418860808e-14,1e-06,1
 E6 battery covers lag,energy drawn = dt sum(B)/etaD,MWh,85.1063829787235,85.1063829787236,8.5265128291212e-14,1e-06,1
-E6 battery covers lag,terminal refill cost,GBP,7605.25124490721,7605.25124490634,8.76752892509103e-10,0.0264568852512449,1
-E6 battery covers lag,total cost from components,GBP,26456885.2512449,26456885.2512449,0,0.0264568852512449,1
+E6 battery covers lag,terminal refill cost,GBP,7605.25124490721,7605.25124490634,8.76752892509103e-10,0.0264458852512449,1
+E6 battery covers lag,total cost from components,GBP,26445885.2512449,26445885.2512449,0,0.0264458852512449,1
 E7 empty battery,power balance,MW,0,0,0,1e-06,1
 E7 empty battery,battery energy recursion,MWh,0,0,0,1e-06,1
 E7 empty battery,state of charge >= Emin,MWh,0,0,0,1e-06,1

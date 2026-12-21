@@ -47,11 +47,14 @@ cfg.cost.VoLL   = 6000;   % GBP/MWh, value of lost load: GB's administrative VoL
 cfg.cost.curt   = 36;     % GBP/MWh of wasted wind/solar. GB 2025: GBP363m curtailment
                           % payments / 10 TWh (Montel)
 cfg.cost.refill = cfg.cost.gasOff;  % GBP/MWh, cost of refilling the battery at day end
-cfg.cost.battE  = 28;     % GBP per MWh of battery CAPACITY per day (build cost spread
-                          % over its life). BNEF 2025 turnkey $117/kWh, ~GBP90/kWh at
-                          % $1.30/GBP, 7.5% over 15 years; excludes installation, so a
-                          % lower bound. Without it the search always picks the
-                          % biggest battery, because storage would be free.
+cfg.cost.battE  = 23;     % GBP per MWh of battery energy CAPACITY per day
+cfg.cost.battP  = 13;     % GBP per MW of battery POWER per day
+                          % Build cost spread over its life. BNEF 2025 turnkey 2h
+                          % $124/kWh and 4h $110/kWh, split into $56/kW + $96/kWh,
+                          % at $1.30/GBP, 7.5% over 15 years (capital recovery
+                          % factor 0.1133); excludes installation, so a lower bound.
+                          % Without it the search always picks the biggest battery,
+                          % because storage would be free.
 
 %% Random kicks in the OU error models
 cfg.noise = 't';          % 't' = Student-t kicks with degrees of freedom fitted to the

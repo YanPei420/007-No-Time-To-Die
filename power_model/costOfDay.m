@@ -11,8 +11,9 @@ function J = costOfDay(out, plan, cfg, VoLL)
 % cost of HOLDING it. The battery correction charges for any energy it used
 % and did not put back by the end of the day (refilled at cfg.cost.refill),
 % so energy already in the battery at the start is never free.
-% The battery's capacity cost (cfg.cost.battE per MWh of capacity per day)
-% is added too, so a bigger battery has to earn its keep.
+% The battery's build cost (cfg.cost.battE per MWh of energy capacity plus
+% cfg.cost.battP per MW of power, per day) is added too, so a bigger battery
+% has to earn its keep.
 % Surplus left after turning off all wind and solar (over) needs emergency
 % action, just like unserved demand, so the part above cfg.overTol also costs
 % VoLL. Up to overTol it is free: frequency response covers it.
@@ -25,5 +26,5 @@ perPeriod = c.nuc * plan.Pn + cg .* out.Pg + c.R * plan.R + VoLL * out.S + c.cur
             + VoLL * max(0, out.over - cfg.overTol);
 J = sum(perPeriod, 2) * dt;
 J = J + max(0, plan.E0 - out.E(:, end)) / cfg.batt.etaC * c.refill;
-J = J + c.battE * plan.Emax;
+J = J + c.battE * plan.Emax + c.battP * plan.Pb;
 end
