@@ -66,6 +66,7 @@ end
 
 strategies = {'S1', 'S2', 'S3', 'S4'};
 results = struct();
+nOver = 0;  nTried = 0;  finalOver = 0;         % surplus beyond wind + solar (reported once, below)
 for c = 1:numel(caseIdx)
     fc = dayForecast(data, caseIdx(c), cfg);
     fprintf('\n=== Case %d: %s (%d) ===\n', c, caseName{c}, fc.date);
@@ -76,15 +77,22 @@ for c = 1:numel(caseIdx)
 
     %% 5. Strategies
     M = struct();  J = zeros(cfg.Neval, 4);
+    tried = zeros(0, 10);                       % search candidates for this day
     for k = 1:4
-        th   = strategyTheta(strategies{k}, fc, F, cfg, scS);
+        [th, tr] = strategyTheta(strategies{k}, fc, F, cfg, scS);
+        tried = [tried; tr]; %#ok<AGROW>
         plan = makePlan(fc, th, cfg);
         out  = simulateDay(plan, scE, cfg);
+        finalOver = finalOver + any(out.over(:) > 1);
         J(:, k) = costOfDay(out, plan, cfg);
         m = metrics(out, J(:, k), cfg);
         m.theta = th;  m.plan = plan;  m.meanB = mean(out.B);  m.meanPg = mean(out.Pg);
         M.(strategies{k}) = m;
     end
+
+    % S4 repeats the S3 candidates, so count each different plan once
+    cand = unique(tried(:, [1:6 10]), 'rows');
+    nTried = nTried + size(cand, 1);  nOver = nOver + sum(cand(:, 7));
 
     fprintf('%-4s %8s %6s %7s %5s %4s | %14s %16s %16s %14s\n', 'Str', 'R(MW)', 'Pb', 'Emax', ...
         'alpha', 'q', 'cost (kGBP)', 'LOLP', 'EENS (MWh/d)', 'Curt (MWh/d)');
@@ -132,6 +140,7 @@ for c = 1:numel(caseIdx)
             th   = strategyTheta(strategies{k}, fc, F, cfg, scS, VoLL);
             plan = makePlan(fc, th, cfg);
             out  = simulateDay(plan, scE, cfg);
+            finalOver = finalOver + any(out.over(:) > 1);
             sweep(v, k) = mean(costOfDay(out, plan, cfg, VoLL));
             Rv(k) = th.R; %#ok<SAGROW>
         end
@@ -156,6 +165,15 @@ for c = 1:numel(caseIdx)
     results(c).name = caseName{c};  results(c).date = fc.date;
     results(c).M = M;  results(c).J = J;  results(c).fc = fc;
 end
+
+%% One summary warning instead of one per simulateDay call
+if finalOver > 0
+    warning('main:overgen', 'Surplus exceeded wind and solar in %d final plans.', finalOver);
+elseif nOver > 0
+    warning('main:overgen', ['In some search candidates gas could not ramp down fast enough, ' ...
+        'so surplus exceeded wind and solar. Final plans are not affected.']);
+end
+fprintf('Search candidates affected: %d of %d.\n', nOver, nTried);
 
 %% 8a. Check the exact gas-lag solution against ode45
 v = validateGasODE(cfg);

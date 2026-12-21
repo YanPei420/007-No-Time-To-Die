@@ -51,8 +51,4 @@ for t = 1:T
     out.E(:, t+1) = E;
     out.Pg(:, t) = Pbar;  out.B(:, t) = B;  out.r(:, t) = max(dgBar, 0);
 end
-if any(out.over(:) > 1)
-    warning('simulateDay:overgen', ...
-        'Nuclear + gas minimum exceeded demand in some half-hours: nuclear is set too high.');
-end
 end
