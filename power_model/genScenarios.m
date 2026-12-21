@@ -1,11 +1,13 @@
-function sc = genScenarios(fc, F, N, seed, noise)
+function [sc, diagnostic] = genScenarios(fc, F, N, seed, noise)
 % GENSCENARIOS  N random versions of the day: forecast + simulated OU errors.
 %
 % 1. Draw independent standard normals z, then correlate them with the
 %    Cholesky factor L of the residual correlation matrix: xi = L z.
 % 2. Step each error with its fitted AR(1) (exact OU) equation:
 %       e(k+1) = mu + a (e(k) - mu) + b xi(k+1)
-%    starting from the stationary distribution N(mu, sd^2).
+%    Period one uses mu + sd * xi for both distributions. This gives
+%    stationary marginal mean and variance. Only the Gaussian case has
+%    the exact Gaussian stationary marginal law. Later periods use b.
 %    With noise = 't', each kick is made Student-t with the source's fitted
 %    degrees of freedom nu (heavy tails), keeping unit variance:
 %       xi_t = xi / sqrt(W / n) * sqrt((n - 2) / n),  W ~ chi-squared(n)
@@ -27,6 +29,7 @@ xi = zeros(N, T, 3);
 for k = 1:T
     xi(:, k, :) = reshape(squeeze(z(:, k, :)) * F.L', N, 1, 3);
 end
+if nargout > 1, diagnostic.gaussianInnovations = xi; end
 if nargin < 5, noise = 'normal'; end
 if strcmp(noise, 't')
     fits = {F.D, F.W, F.V};
@@ -42,7 +45,17 @@ end
 
 eD = stepOU(F.D, xi(:, :, 1));
 eW = stepOU(F.W, xi(:, :, 2));
-eV = stepOU(F.V, xi(:, :, 3)) .* fc.g;      % daylight scaling
+solarState = stepOU(F.V, xi(:, :, 3));
+eV = solarState .* fc.g;  % apply daylight scaling exactly once
+if nargout > 1
+    diagnostic.innovations = xi;
+    diagnostic.solarState = solarState;
+    diagnostic.rawDemandError = eD;
+    diagnostic.rawWindError = eW;
+    diagnostic.rawSolarError = eV;
+    diagnostic.windClipped = fc.W + eW < 0 | fc.W + eW > fc.Wcap;
+    diagnostic.solarClipped = fc.V + eV < 0 | fc.V + eV > fc.Vclear;
+end
 
 sc.D = fc.D + eD;
 sc.W = clamp(fc.W + eW, 0, fc.Wcap);
