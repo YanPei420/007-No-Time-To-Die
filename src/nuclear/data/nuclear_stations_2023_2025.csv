@@ -1,0 +1,16 @@
+inventory_year,station_name,reactor_technology,installed_capacity_mw,country,station_id
+2023,Hartlepool,AGR,1185.0,England,
+2023,Heysham 1,AGR,1060.0,England,
+2023,Heysham 2,AGR,1240.0,England,
+2023,Torness,AGR,1200.0,Scotland,
+2023,Sizewell B,PWR,1198.0,England,
+2024,Hartlepool,AGR,1185.0,England,
+2024,Heysham 1,AGR,1060.0,England,
+2024,Heysham 2,AGR,1240.0,England,
+2024,Torness,AGR,1200.0,Scotland,
+2024,Sizewell B,PWR,1198.0,England,
+2025,Hartlepool,AGR,1185.0,England,NUC-000126
+2025,Heysham 1,AGR,1060.0,England,NUC-000127
+2025,Heysham 2,AGR,1240.0,England,NUC-000131
+2025,Torness,AGR,1200.0,Scotland,NUC-000132
+2025,Sizewell B,PWR,1198.0,England,NUC-000159

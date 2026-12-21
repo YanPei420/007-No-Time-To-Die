@@ -1,0 +1,11 @@
+{
+  "model": "month-conditioned empirical daily aggregate level, held constant within an ordinary day",
+  "training_complete_days": 725,
+  "held_out_2025_days": 363,
+  "train_level_median_mw": 4527.0,
+  "test_2025_level_median_mw": 3875.0,
+  "within_day_p95_deviation_median_mw": 15.9,
+  "daily_max_ramp_p95_mw": 465.5,
+  "test_level_mean_difference_mw": 474.5,
+  "trip_probability": "not identified from aggregate output; provide externally"
+}

@@ -1,0 +1,11 @@
+{
+  "model": "published day-ahead ND forecast + a sampled 48-period historical error path",
+  "training_complete_days": 727,
+  "held_out_2025_days": 363,
+  "train_error_mae_mw": 607.9,
+  "test_2025_error_mae_mw": 677.6,
+  "train_error_p95_abs_mw": 1678.2,
+  "test_2025_error_p95_abs_mw": 1884.0,
+  "test_peak_mean_difference_mw": 81.9,
+  "test_energy_mean_difference_gwh": 0.77
+}

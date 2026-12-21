@@ -1,5 +1,12 @@
 # Solar PV: data audit and modelling choice
 
+**Data update:** The repository now also contains a reduced 2025 day-ahead
+embedded wind/solar forecast archive. All-year matched solar forecast errors,
+their quality screen and their joint relationship with demand and wind are in
+[`../joint_forecast_errors/README.md`](../joint_forecast_errors/README.md).
+The four-day comparison below remains the original diagnostic for forecasts
+issued around noon, rather than an annual estimate.
+
 This folder is the first, separate component study. It does not yet change the
 whole-system balancing simulation. The target is **aggregate embedded PV power
 in Great Britain**, because the course project asks about grid supply. The
