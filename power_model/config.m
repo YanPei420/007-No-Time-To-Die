@@ -81,10 +81,10 @@ cfg.fixedQ    = [0.25 0.75];   % S1/S2 battery thresholds as quantiles of the re
 
 % Grid for S3/S4 (stochastic optimisation by grid search)
 cfg.grid.R     = 0:1000:14000;         % reserve (MW)
-cfg.grid.Pb    = [0 1000 2000 4000 6000 8000];   % battery power (MW)
+cfg.grid.Pb    = [0 1000 2000 4000 6000 8000 12000 16000];   % battery power (MW)
 cfg.grid.dur   = [1 2 4 6 8];              % battery duration (h): Emax = Pb x dur
 cfg.grid.q     = [0.05 0.95; 0.10 0.90; 0.25 0.75; 0.40 0.60];  % [charge, discharge] quantiles
-cfg.grid.alpha = [1 0.9 0.8 0.7];      % S4 nuclear minimum fraction (1 = no flex)
+cfg.grid.alpha = [1 0.9 0.8 0.7 0.6 0.5];   % S4 nuclear minimum fraction (1 = no flex)
 
 %% Nuclear flex (S4)
 cfg.nuc.ramp   = 0.05;    % max change per half-hour, fraction of Pcap
