@@ -37,7 +37,9 @@ cfg.cost.gasOff = 90;     % GBP/MWh, gas cost off-peak
 cfg.cost.gasPk  = 140;    % GBP/MWh, gas cost at peak (less efficient peaking plant runs)
 cfg.cost.peakPeriods = 33:40;   % 16:00-20:00
 cfg.cost.R      = 5;      % GBP per MW per hour of reserve HELD (paid even if unused)
-cfg.cost.VoLL   = 6000;   % GBP/MWh, value of lost load (sensitivity sweep below)
+cfg.cost.VoLL   = 6000;   % GBP/MWh, value of lost load: GB's administrative VoLL in
+                          % imbalance prices since 1 Nov 2018 (Ofgem decision on BSC
+                          % modification P305, 2015). Sensitivity sweep below.
 cfg.cost.curt   = 5;      % GBP/MWh, small penalty for wasted wind/solar
 cfg.cost.refill = cfg.cost.gasOff;  % GBP/MWh, cost of refilling the battery at day end
 cfg.cost.battE  = 50;     % GBP per MWh of battery CAPACITY per day (build cost spread
@@ -94,6 +96,12 @@ cfg.sw.Tb    = 0.5;    % battery response time (s)
 cfg.sw.lossMW = 1500;  % size of the sudden loss (MW)
 cfg.sw.tEnd  = 30;     % simulate 30 s after the trip
 
-%% VoLL sensitivity sweep
-cfg.VoLLsweep = [3000 6000 12000 17000];
+%% VoLL sensitivity sweep (GBP/MWh)
+%   3000  administrative VoLL from Nov 2015 to Nov 2018 (Ofgem, P305 decision, 2015)
+%   6000  administrative VoLL since Nov 2018 (same decision)
+%   12000 a value between the administrative and estimated VoLL
+%   16950 estimated VoLL used to set GB's reliability standard
+%         (DECC, Reliability Standard Methodology, 2013), based on London
+%         Economics' estimate of 16,940 (2013)
+cfg.VoLLsweep = [3000 6000 12000 16950];
 end
