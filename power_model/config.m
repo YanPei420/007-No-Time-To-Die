@@ -59,6 +59,8 @@ cfg.seedEval   = 2;       % scenario set 2 (evaluation) - never the same as sear
 cfg.lolpTol    = 100;     % MW: LOLP counts half-hours with more than this unserved.
                           % Smaller misses come from the gas lag inside the half-hour
                           % and would be covered by frequency response.
+cfg.overTol    = 100;     % MW: the same tolerance for surplus left after turning off all
+                          % wind and solar (gas lagging behind when a forecast error reverses)
 
 %% Strategies
 cfg.S1.Rfrac  = 0.10;     % S1: reserve = 10% of mean forecast demand

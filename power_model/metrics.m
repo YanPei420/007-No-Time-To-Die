@@ -4,6 +4,8 @@ function m = metrics(out, J, cfg)
 %   LOLP  = fraction of all half-hours with shortfall > cfg.lolpTol MW
 %           (LOLPstrict counts any shortfall at all)
 %   EENS  = mean unserved energy per day (MWh/day)
+%   Surplus = mean surplus per day left after turning off all wind and solar,
+%           counting any size, not only above cfg.overTol (MWh/day)
 %   Curt  = mean curtailed wind + solar per day (MWh/day)
 %   95% CI on a mean = mean +/- 1.96 std / sqrt(N)
 
@@ -20,7 +22,7 @@ m.LOLPci     = 1.96 * sqrt(m.LOLP * (1 - m.LOLP) / numel(out.S));  % +/- half-wi
 
 eens = sum(out.S, 2) * dt;  m.EENS = mean(eens);  m.EENSci = ci95(eens);
 curt = sum(out.C, 2) * dt;  m.Curt = mean(curt);  m.Curtci = ci95(curt);
-m.overgen = mean(sum(out.over, 2) * dt);
+surp = sum(out.over, 2) * dt;  m.Surplus = mean(surp);  m.SurplusCI = ci95(surp);
 end
 
 function hw = ci95(x)

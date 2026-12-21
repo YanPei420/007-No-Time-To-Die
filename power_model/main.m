@@ -67,7 +67,7 @@ end
 
 strategies = {'S1', 'S2', 'S3', 'S4'};
 results = struct();
-nOver = 0;  nTried = 0;  finalOver = 0;         % surplus beyond wind + solar (reported once, below)
+nOver = 0;  nTried = 0;  overMax = 0;           % surplus beyond wind + solar (reported once, below)
 for c = 1:numel(caseIdx)
     fc = dayForecast(data, caseIdx(c), cfg);
     fprintf('\n=== Case %d: %s (%d) ===\n', c, caseName{c}, fc.date);
@@ -84,7 +84,7 @@ for c = 1:numel(caseIdx)
         tried = [tried; tr]; %#ok<AGROW>
         plan = makePlan(fc, th, cfg);
         out  = simulateDay(plan, scE, cfg);
-        finalOver = finalOver + any(out.over(:) > 1);
+        overMax = max(overMax, max(out.over(:)));
         J(:, k) = costOfDay(out, plan, cfg);
         m = metrics(out, J(:, k), cfg);
         m.theta = th;  m.plan = plan;  m.meanB = mean(out.B);  m.meanPg = mean(out.Pg);
@@ -95,13 +95,13 @@ for c = 1:numel(caseIdx)
     cand = unique(tried(:, [1:6 10]), 'rows');
     nTried = nTried + size(cand, 1);  nOver = nOver + sum(cand(:, 7));
 
-    fprintf('%-4s %8s %6s %7s %5s %4s | %14s %16s %16s %14s\n', 'Str', 'R(MW)', 'Pb', 'Emax', ...
-        'alpha', 'q', 'cost (kGBP)', 'LOLP', 'EENS (MWh/d)', 'Curt (MWh/d)');
+    fprintf('%-4s %8s %6s %7s %5s %4s | %16s %19s %18s %18s %16s\n', 'Str', 'R(MW)', 'Pb', 'Emax', ...
+        'alpha', 'q', 'cost (kGBP)', 'LOLP', 'EENS (MWh/d)', 'Surplus (MWh/d)', 'Curt (MWh/d)');
     for k = 1:4
         m = M.(strategies{k});  th = m.theta;
-        fprintf('%-4s %8.0f %6.0f %7.0f %5.2f %4.2f | %7.0f +/- %4.0f %8.4f +/- %.4f %8.0f +/- %5.0f %7.0f +/- %4.0f\n', ...
+        fprintf('%-4s %8.0f %6.0f %7.0f %5.2f %4.2f | %7.0f +/- %4.0f %8.4f +/- %.4f %8.0f +/- %5.0f %8.2f +/- %5.2f %7.0f +/- %4.0f\n', ...
             strategies{k}, th.R, th.Pb, th.Emax, th.alpha, th.qc, m.Jmean / 1e3, m.Jci / 1e3, ...
-            m.LOLP, m.LOLPci, m.EENS, m.EENSci, m.Curt, m.Curtci);
+            m.LOLP, m.LOLPci, m.EENS, m.EENSci, m.Surplus, m.SurplusCI, m.Curt, m.Curtci);
     end
 
     fprintf('Paired comparisons against S1 (same %d scenarios):\n', cfg.Neval);
@@ -159,7 +159,7 @@ for c = 1:numel(caseIdx)
             th   = strategyTheta(strategies{k}, fc, F, cfg, scS, VoLL);
             plan = makePlan(fc, th, cfg);
             out  = simulateDay(plan, scE, cfg);
-            finalOver = finalOver + any(out.over(:) > 1);
+            overMax = max(overMax, max(out.over(:)));
             sweep(v, k) = mean(costOfDay(out, plan, cfg, VoLL));
             Rv(k) = th.R; %#ok<SAGROW>
         end
@@ -186,11 +186,12 @@ for c = 1:numel(caseIdx)
 end
 
 %% One summary warning instead of one per simulateDay call
-if finalOver > 0
-    warning('main:overgen', 'Surplus exceeded wind and solar in %d final plans.', finalOver);
+if overMax > cfg.overTol
+    warning('main:overgen', 'Surplus exceeded wind and solar by up to %.0f MW in the final plans.', overMax);
 elseif nOver > 0
-    warning('main:overgen', ['In some search candidates gas could not ramp down fast enough, ' ...
-        'so surplus exceeded wind and solar. Final plans are not affected.']);
+    warning('main:overgen', ['In some search candidates gas could not ramp down fast enough, so surplus ' ...
+        'exceeded wind and solar by more than %.0f MW. Final plans stay within that (largest %.0f MW).'], ...
+        cfg.overTol, overMax);
 end
 fprintf('Search candidates affected: %d of %d.\n', nOver, nTried);
 

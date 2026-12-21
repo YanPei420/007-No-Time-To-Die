@@ -8,7 +8,7 @@ function [best, all] = gridSearch(fc, sc, cfg, alphas, VoLL)
 % the random days it was tuned on.
 %
 % all = one row per candidate: [R Pb Emax qc qd alpha meanCost LOLP EENS over]
-%       over = 1 if surplus exceeded wind + solar by more than 1 MW at any time
+%       over = 1 if surplus exceeded wind + solar by more than cfg.overTol at any time
 
 if nargin < 5, VoLL = cfg.cost.VoLL; end
 gr = cfg.grid;
@@ -28,7 +28,7 @@ for alpha = alphas
           Jm   = mean(J);
           all  = [all; R Pb Pb*dur th.qc th.qd alpha Jm ...
                   mean(out.S(:) > cfg.lolpTol) mean(sum(out.S, 2)) * cfg.dt ...
-                  any(out.over(:) > 1)]; %#ok<AGROW>
+                  any(out.over(:) > cfg.overTol)]; %#ok<AGROW>
           if Jm < bestJ, bestJ = Jm; best = th; end
         end
       end
