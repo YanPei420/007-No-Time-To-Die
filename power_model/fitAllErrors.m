@@ -1,4 +1,4 @@
-function F = fitAllErrors(data, cfg)
+function F = fitAllErrors(data, cfg, meanMethod)
 % FITALLERRORS  Compute forecast errors from the data and fit all three OU models.
 %
 % Errors are in MW of the MODELLED system:
@@ -12,6 +12,7 @@ function F = fitAllErrors(data, cfg)
 % Also builds the correlation matrix of the three residual series and its
 % Cholesky factor L (used to draw correlated random numbers).
 
+if nargin < 3, meanMethod = 'intercept'; end
 dt = cfg.dt;
 eD = data.D_act - data.D_fc;
 eW = (data.Wcf_act - data.Wcf_fc) * cfg.wind.cap;
@@ -22,9 +23,9 @@ eV = (data.Vcf_act - data.Vcf_fc) * cfg.solar.cap;
 eVn = eV ./ max(g, 0.1);                % normalised solar error
 
 all48 = true(size(eD));
-F.D = fitOU(eD, all48, dt);
-F.W = fitOU(eW, all48, dt);
-F.V = fitOU(eVn, day, dt);
+F.D = fitOU(eD, all48, dt, meanMethod);
+F.W = fitOU(eW, all48, dt, meanMethod);
+F.V = fitOU(eVn, day, dt, meanMethod);
 
 % Raw errors kept for S2 (quantile reserve) and for plots
 F.eD = eD; F.eW = eW; F.eV = eV; F.eVn = eVn; F.day = day;
