@@ -11,7 +11,7 @@ function makeSyntheticData(outFile, nDays, seed)
 if nargin < 1, outFile = 'gb_data_synthetic.csv'; end
 if nargin < 2, nDays = 730; end
 if nargin < 3, seed = 42; end
-rand('seed', seed); randn('seed', seed);   %#ok<RAND> works in MATLAB and Octave
+rng(seed, 'twister');
 
 T = 48; t = (1:T) - 0.5;                    % half-hour mid-points (h = t/2)
 h = t / 2;

@@ -14,7 +14,7 @@ function sc = genScenarios(fc, F, N, seed)
 %
 % Returns N x 48 matrices sc.D, sc.W, sc.V, sc.N (MW).
 
-rng(seed);
+rng(seed, 'twister');            % explicit generator: works even after legacy rand('seed') calls
 T = numel(fc.D);
 z = randn(N, T, 3);
 xi = zeros(N, T, 3);
