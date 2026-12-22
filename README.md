@@ -11,7 +11,6 @@ plan costs and how often supply falls short on two case-study days.
 - [src/](src/) contains individual demand, wind, solar, nuclear and thermal generation models.
 - [Rolling dispatch and day forecasts](src/controller/README.md) use the component models and dated Elexon operating data in MATLAB.
 - [Data setup](docs/GB_Data_Setup.md) lists the inputs and downloads for both model paths.
-- [Project report](docs/GB_Grid_Project_Report.md) describes the data, methods, results and limits of both model paths.
 
 ## MATLAB requirements
 
