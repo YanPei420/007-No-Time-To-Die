@@ -82,6 +82,20 @@ case. These are conditional scenarios with a fixed remainder of supply.
   its own initial state. The trip inputs specify consequences without a
   statistical model for when trips occur.
 
+## Daily forced outages and generator costs
+
+`runGBDayOutageRisk` uses the fitted half-hour forecast and draws independent
+new equipment outages. It reports the probability of one or more outages,
+the probability of any half-hour supply deficit above 100 MW, the conditional
+probability given an outage, and production costs by technology and unit.
+The outcome is a generation-adequacy measure for the target day. A
+transmission-system blackout has separate evidence and a different event
+definition. [Model, results and public sources](report/2025-12-09_outage_risk/README.md)
+
+```bash
+matlab -batch "addpath('src/controller'); runGBDayOutageRisk;"
+```
+
 ## How the GB example uses data
 
 The sample reads NESO demand forecast and outturn from `data/1b-incentive.csv`,

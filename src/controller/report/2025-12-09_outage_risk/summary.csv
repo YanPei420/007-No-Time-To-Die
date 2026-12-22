@@ -1,0 +1,2 @@
+Date,GasAvailability,Scenarios,Seed,ShortfallThresholdMW,AnalyticAnyOutageProbability,BaselineHasShortfall,BaselineUnservedMWh,ExpectedUnservedMWh,MaxUnservedMWh,BaselineMinReachableMarginMW,RampTrainingDays,CCGTUpMWPerPeriod,OCGTUpMWPerPeriod,CCGTDownMWPerPeriod,OCGTDownMWPerPeriod
+2025-12-09,central,50000,20251209,100,0.854506432990617,0,0,0,0,1906.43685864433,86,2869.28,214.65,2401.72,216.1

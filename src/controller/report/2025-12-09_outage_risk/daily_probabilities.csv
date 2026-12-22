@@ -1,0 +1,6 @@
+Metric,Events,Trials,Probability,Lower95,Upper95
+AnyNewForcedOutage,42638,50000,0.85276,0.849623615544349,0.855855371604977
+AnyShortfall,0,50000,0,0,7.37748675816996e-05
+OutageAndShortfall,0,50000,0,0,7.37748675816996e-05
+ShortfallGivenOutage,0,42638,0,0,8.65124978817744e-05
+ShortfallOnlyWithOutages,0,50000,0,0,7.37748675816996e-05
