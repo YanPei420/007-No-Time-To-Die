@@ -13,9 +13,14 @@ plan costs and how often supply falls short on two case-study days.
 - [Data setup](docs/GB_Data_Setup.md) lists the inputs and downloads for both model paths.
 - [Project report](docs/GB_Grid_Project_Report.md) describes the data, methods, results and limits of both model paths.
 
-## Run the model
+## MATLAB requirements
 
-Use MATLAB R2020b or later. No toolboxes are required.
+| Workflow | Requirements |
+|---|---|
+| Integrated S1–S4 comparison in `power_model/` | Base MATLAB R2020b or later. No additional toolboxes are needed for this workflow. |
+| Rolling dispatch in `src/controller/` | MATLAB with **Optimization Toolbox**. The controller calls `linprog` to solve each dispatch window. |
+
+## Run the integrated model
 
 1. Unzip both archives in `data/` so `demanddata_2025.csv` and
    `embedded_archive_2025_dayahead.csv` sit beside `1b-incentive.csv`.
@@ -34,12 +39,23 @@ saves plots in `power_model/figures/` and writes `power_model/results.mat`.
 
 ## Run the component and forecast checks
 
-Run the following from the repository root. Rolling dispatch requires
-MATLAB Optimization Toolbox for `linprog`.
+Run the component check from the repository root using the checked-in data.
+It does not invoke the rolling dispatch solver.
+
+```matlab
+addpath('src')
+runSeparateComponentCheck
+```
+
+The [wind build](src/wind/README.md) reads the [2025 joint error table](src/joint_forecast_errors/data/model_ready_errors_2025.csv)
+directly from the checkout. To rebuild the wind data, follow the
+[raw data instructions](docs/GB_Data_Setup.md). Regenerating the joint table is optional.
+
+For the rolling dispatch checks and day forecast, install **Optimization Toolbox**
+and run the following from the repository root.
 
 ```matlab
 addpath('src', 'src/controller')
-runSeparateComponentCheck
 checkPaperDispatch
 checkGeneratorTrip
 runGBDayForecast("2025-12-09")

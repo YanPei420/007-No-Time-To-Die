@@ -9,15 +9,20 @@ their temporal and cross-category relationship.
 
 ## Data and reproducibility
 
-Download the NESO historic demand and Elexon FUELHH files first. The
-[data setup guide](../../docs/GB_Data_Setup.md) lists the required paths.
+To rebuild the wind data, download the NESO historic demand and Elexon
+FUELHH files listed in the [data setup guide](../../docs/GB_Data_Setup.md).
+The [2025 joint error table](../joint_forecast_errors/data/model_ready_errors_2025.csv)
+is already in the repository. Run these commands from the repository root.
 
 ```bash
 python src/wind/fetch_transmission_forecast.py
-matlab -batch "addpath('src/joint_forecast_errors'); buildJointForecastErrors"
 python src/wind/build_model.py
 matlab -batch "addpath('src'); runSeparateComponentCheck"
 ```
+
+If you change the underlying NESO inputs, [regenerate the joint table](../joint_forecast_errors/README.md)
+before running `build_model.py`. To check the existing wind samples without
+rebuilding them, run only the last command.
 
 `fetch_transmission_forecast.py` caches 17,520 rows from NESO's historic
 national day-ahead transmission wind forecast in
