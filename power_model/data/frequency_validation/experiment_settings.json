@@ -1,0 +1,1 @@
+{"caseDate":2.0250525E+7,"period":27,"f0Hz":50,"loadDamping":1,"responseGain":10,"responseTimeSeconds":2,"batteryGain":5,"batteryTimeSeconds":0.5,"lossMW":1500,"durationSeconds":30,"relTol":[0.001,1E-6,1E-9],"absTolOverRelTol":0.001,"errorGridPoints":3001,"matlabVersion":"25.2.0.3123386 (R2025b) Update 3"}

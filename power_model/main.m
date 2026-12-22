@@ -234,8 +234,15 @@ fprintf('\nSwing equation at the lowest-inertia half-hour (period %d, H = %.2f s
     tmin, Hmin, lossPU);
 fprintf('  RoCoF %.2f Hz/s | nadir %.2f Hz without battery, %.2f Hz with battery | settles %.2f Hz\n', ...
     s0.RoCoF, s0.nadir, s1.nadir, s0.fss);
-fprintf('  Stiffness check (with battery): ode45 %d steps, ode15s %d steps -> stiff = %d\n', ...
-    s1.steps45, s1.steps15, s1.stiff);
+chk = s1.check;
+fprintf('  Solver check (with battery): eigenvalues %s 1/s, stiffness ratio %.2f\n', ...
+    mat2str(chk.eigenvalues.', 3), chk.stiffnessRatio);
+for k = 1:height(chk.solvers)
+    fprintf('    %-6s RelTol %.0e: largest error %.1e Hz, %d function evaluations\n', ...
+        chk.solvers.solver{k}, chk.solvers.relTol(k), chk.solvers.maxFrequencyErrorHz(k), ...
+        chk.solvers.functionEvaluations(k));
+end
+fprintf('  (validateFrequency saves these numbers to data/frequency_validation/)\n');
 Href = [6 4 2];
 figure; hold on;
 for h = Href, s = swingSim(h, 0.05, cfg, false); plot(s.t, s.f); end
