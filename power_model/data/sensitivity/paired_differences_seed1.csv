@@ -1,0 +1,9 @@
+searchSeed,caseName,date,strategy,evaluatedUnder,costB2SelectedMinusB1SelectedKGBP,CI95KGBP,test,p
+1,Winter peak,20250109,S3,B1,0,0,identical,1
+1,Winter peak,20250109,S3,B2,0,0,identical,1
+1,Winter peak,20250109,S4,B1,0,0,identical,1
+1,Winter peak,20250109,S4,B2,0,0,identical,1
+1,Low net demand,20250525,S3,B1,0,0,identical,1
+1,Low net demand,20250525,S3,B2,0,0,identical,1
+1,Low net demand,20250525,S4,B1,154.825020144254,47.8862753190397,Wilcoxon,1.83090182363781e-72
+1,Low net demand,20250525,S4,B2,-26.5275971135392,254.145303257768,Wilcoxon,1.08244207556981e-72
