@@ -1,7 +1,10 @@
 # Downloaded source data and API probes stay in the local workspace.
 /data/gb/raw/
 /data/gb/metadata/
-/src/joint_forecast_errors/data/
+
+# Keep the wind build input under version control and ignore local audits.
+/src/joint_forecast_errors/data/*
+!/src/joint_forecast_errors/data/model_ready_errors_2025.csv
 
 # Python bytecode is generated locally.
 __pycache__/

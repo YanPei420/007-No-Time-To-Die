@@ -104,6 +104,39 @@ The demand, wind and solar error models are fitted to historical data.
 System capacities, operating costs, response times and operating limits
 are assumptions specified in `config.m`.
 
+### Reserve holding cost
+
+The model reserves upward headroom on gas for the full day. We use the
+2025 mean Positive Balancing Reserve (PBR) clearing price as a proxy for
+the cost of keeping 1 MW available for an hour. The mean is **£4.9702/MW/h**,
+rounded to **£5/MW/h** in [config.m](config.m). This is a common annual
+assumption for both case days. Actual procurement prices vary by period
+and need not equal the production cost of holding gas headroom.
+
+| NESO summary | 2025 PBR half-hours by delivery start |
+|---|---:|
+| [EAC-BR archive](https://www.neso.energy/data-portal/eac-br-auction-results/neso_balancing-reserve_results_summary_2023-2024) | 14,494 |
+| [Response-Reserve FY2025 archive](https://www.neso.energy/data-portal/eac-auction-results/neso_response-reserve_results_summary_fy2025_archive) | 3,026 |
+
+Despite its 2023–2024 label, the first download contains PBR deliveries
+through 29 October 2025 at 22:30. The second continues at 23:00.
+Filter both CSVs to `auctionProduct = PBR` and calendar year 2025 by
+`deliveryStart`. All 17,520 half-hours have positive cleared volume.
+Each interval gets equal weight because the plan holds the same MW
+throughout the day. Volume weighting would instead reflect NESO's
+varying procurement quantities.
+
+For example, [costOfDay.m](costOfDay.m) charges 6,000 MW × 24 h × £5/MW/h
+= **£720,000/day** for winter S3. Gas output already includes any activated
+reserve. No second activation charge is added.
+
+To reproduce the calculation from the repository root, run
+`python scripts/check_reserve_price.py` with Python 3.8 or later.
+The [script](../scripts/check_reserve_price.py) downloads both summaries
+and checks for duplicate or missing periods. The MATLAB model runs offline
+with the rounded parameter. Supported by National Energy SO Open Data.
+[NESO Open Licence](https://www.neso.energy/data-portal/neso-open-licence)
+
 ### Scheduling experiment
 
 The default experiment uses 2,000 search scenarios and 500 independent
@@ -175,12 +208,12 @@ S4 from 8 to 73 MWh/day. Selecting the plans under B2 instead
 exception: for May S4, seed 1 picks a 12 GW / 72 GWh battery. On the
 same scenarios that plan costs 155 ± 48 more per day under B1 and
 27 ± 254 less under B2, which is within its interval. The numbers are in
-[`data/sensitivity/`](data/sensitivity/).
+[`data/sensitivity/`](data/sensitivity/README.md).
 
 **Validation.** The checks behind these results are documented in
 [`data/error_validation/`](data/error_validation/README.md) (forecast-error
 model), [`data/dispatch_validation/`](data/dispatch_validation/README.md)
-(dispatch physics and cost) and `data/frequency_validation/` (swing-equation
+(dispatch physics and cost) and [`data/frequency_validation/`](data/frequency_validation/README.md) (swing-equation
 solver against the exact solution).
 
 ## Limitations

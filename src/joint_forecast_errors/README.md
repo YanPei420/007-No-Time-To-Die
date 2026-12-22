@@ -1,7 +1,13 @@
 # Joint day-ahead errors for 2025
 
-Use the three versioned NESO archives in `data/` listed in the
-[data setup guide](../../docs/GB_Data_Setup.md). Run from the repository root:
+The [wind preprocessing script](../wind/build_model.py) reads the checked-in
+[joint error table](data/model_ready_errors_2025.csv) directly. It contains
+17,232 half-hourly records across 359 complete days.
+
+## Optional regeneration
+
+To rebuild the table from the three NESO files in `data/`, follow the
+[data setup guide](../../docs/GB_Data_Setup.md) and run from the repository root:
 
 ```matlab
 addpath('src/joint_forecast_errors')
@@ -12,9 +18,9 @@ The builder pairs the demand, estimated embedded wind and estimated embedded
 solar series by settlement date and period. The embedded archive supplies the
 last issue by 09:00 UTC on the preceding day. The model-ready table keeps
 complete 48-period days and drops entire days when the selected embedded
-forecast is more than 24 hours older than that gate. The generated
-`data/model_ready_errors_2025.csv` is also the input to the wind preprocessing
-script. `data/audit_2025.json` records fit-independent quality statistics.
+forecast is more than 24 hours older than that gate. Running the builder
+overwrites the tracked table and writes quality statistics to the local
+file `data/audit_2025.json`, which Git ignores.
 
 The three published data sources have 17,472 matched half-hours and yield
 359 complete days after screening. Errors are outturn minus forecast, in MW.
