@@ -71,6 +71,11 @@ the model estimates forecast bias directly from historical errors and uses
 Gaussian innovations (B1). It evaluates the same plans with Student-t
 innovations (B2) to check sensitivity to heavy tails.
 
+The separate [dispatch sensitivity study](experiments/dispatch_sensitivity/README.md)
+tests wind error persistence, gas response time, batteries up to 24 hours
+and a credit for surplus energy at the end of the day. It includes the
+evaluation results and a quick replay check. The default model is unchanged.
+
 ## NESO data sources
 
 - [Day Ahead Half Hourly Demand Forecast Performance](https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance/day_ahead_half_hourly_demand_forecast_performance)
