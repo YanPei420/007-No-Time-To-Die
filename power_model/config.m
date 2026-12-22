@@ -63,7 +63,8 @@ cfg.noise = 'normal';      % B1: Gaussian innovations
                            % main.m evaluates the same plans under both laws.
 
 %% Monte Carlo
-cfg.Nsearch   = 500;      % scenarios used to choose plans (grid search)
+cfg.Nsearch   = 2000;     % scenarios used to choose plans (grid search); plans
+                          % stable across two search seeds at 2000, not at 500
 cfg.Neval     = 500;      % fresh scenarios used to report results
 cfg.seedSearch = 1;       % scenario set 1 (search)
 cfg.seedEval   = 2;       % scenario set 2 (evaluation) - never the same as search
