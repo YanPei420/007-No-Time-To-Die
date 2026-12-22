@@ -11,7 +11,8 @@ function plan = makePlan(fc, theta, cfg)
 %
 % Steps:
 %   1. Nuclear: constant, or (S4) follows net demand within a band
-%      alpha*Pcap..Pcap and a ramp limit; optionally capped by xenon.
+%      alpha*Pcap..Pcap and a ramp limit, starting from full power at the
+%      end of the previous day; optionally capped by xenon.
 %   2. Battery rule on the forecast: charge when M < theta_c, discharge
 %      when M > theta_d, otherwise idle  -> planned power Bhat.
 %   3. Gas fills the rest, but is capped at Gmax - R so that R MW of
@@ -27,9 +28,10 @@ else
     target = clamp(fc.N - cfg.gas.Gmin, theta.alpha * Pcap, Pcap);
     ramp = cfg.nuc.ramp * Pcap;
     Pn = zeros(1, T);
-    Pn(1) = target(1);
-    for t = 2:T
-        Pn(t) = clamp(target(t), Pn(t-1) - ramp, Pn(t-1) + ramp);
+    prev = Pcap;                        % the day starts from full power
+    for t = 1:T
+        Pn(t) = clamp(target(t), prev - ramp, prev + ramp);
+        prev = Pn(t);
     end
 end
 plan.X = [];
