@@ -40,7 +40,7 @@ cfg.cost.gasOff = 84;     % GBP/MWh, gas cost off-peak. CCGT: DESNZ 2025 gas 94 
 cfg.cost.gasPk  = 128;    % GBP/MWh, gas cost at peak (less efficient peaking plant runs).
                           % OCGT: same inputs, 38.9% LHV, VOM GBP4.76
 cfg.cost.peakPeriods = 33:40;   % 16:00-20:00
-cfg.cost.R      = 5;      % GBP per MW per hour of reserve HELD (paid even if unused)
+cfg.cost.R      = 5;      % GBP/MW/h held. NESO 2025 PBR mean 4.9702 rounded to 5 (see README.md).
 cfg.cost.VoLL   = 6000;   % GBP/MWh, value of lost load: GB's administrative VoLL in
                           % imbalance prices since 1 Nov 2018 (Ofgem decision on BSC
                           % modification P305, 2015). Sensitivity sweep below.

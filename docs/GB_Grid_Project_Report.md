@@ -51,6 +51,10 @@ MATLAB [Elexon 下载器](../scripts/downloadElexonOperations.m)可断点续跑�
 
 每组计划选定后，用新的 **500 个共同情景**评分。LOLP 指未供电超过 100 MW 的半小时占比，置信区间按每个模拟日的占比计算。EENS 指平均每日电量缺口，单位为 MWh/日。两者分别衡量事件频度和严重程度。
 
+**Reserve holding cost.** The model holds the same upward gas capacity in reserve throughout the day. We therefore give each half-hour equal weight when averaging Positive Balancing Reserve clearing prices from the National Energy System Operator (NESO). The [historical auction summary](https://www.neso.energy/data-portal/eac-br-auction-results/neso_balancing-reserve_results_summary_2023-2024) and [financial year archive](https://www.neso.energy/data-portal/eac-auction-results/neso_response-reserve_results_summary_fy2025_archive) cover all 17,520 half-hours of 2025 by delivery start. The mean of £4.9702/MW/h rounds to **£5/MW/h** for both case days. This annual proxy cannot capture daily price variation or the opportunity cost of individual generators.
+
+On the winter peak day, S3 holds 6,000 MW for 24 hours at a cost of £720,000. Gas generation costs already include energy supplied when reserve is activated. See the [calculation method](../power_model/README.md#reserve-holding-cost) and [verification script](../scripts/check_reserve_price.py).
+
 ### 3.2 最新策略结果
 
 下表取自[队友的系统模型说明](../power_model/README.md)中的默认设置。成本单位为 £千/日，EENS 和弃电量单位为 MWh/日。结果是给定场景与假设下的策略比较。
