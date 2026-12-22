@@ -22,6 +22,9 @@ coal fleet.
 
 ## Reproduce
 
+Download the monthly Elexon FUELHH archives and DUKES 5.11 workbook as
+listed in the [data setup guide](../../docs/GB_Data_Setup.md).
+
 From the repository root:
 
 ```bash

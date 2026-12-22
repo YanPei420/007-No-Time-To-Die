@@ -9,10 +9,13 @@ their temporal and cross-category relationship.
 
 ## Data and reproducibility
 
+Download the NESO historic demand and Elexon FUELHH files first. The
+[data setup guide](../../docs/GB_Data_Setup.md) lists the required paths.
+
 ```bash
 python src/wind/fetch_transmission_forecast.py
+matlab -batch "addpath('src/joint_forecast_errors'); buildJointForecastErrors"
 python src/wind/build_model.py
-python src/plot_component_models.py
 matlab -batch "addpath('src'); runSeparateComponentCheck"
 ```
 

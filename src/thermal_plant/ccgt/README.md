@@ -1,5 +1,8 @@
 # CCGT unit model
 
+Use the checked-in declaration tables for the example. The
+[data setup guide](../../../docs/GB_Data_Setup.md) describes the original data sources.
+
 `simulateCCGTUnit.m` accepts a 48-period **operator command**, a dated Elexon
 BMU declaration, and an explicit initial operating state. The shared
 minute-grid solver applies that unit's MEL (available maximum), SEL (minimum

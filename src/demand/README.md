@@ -8,9 +8,11 @@ not a household load model or a blackout-probability estimator.
 
 Run from the repository root:
 
+Use the tracked `data/1b-incentive.csv`. The
+[data setup guide](../../docs/GB_Data_Setup.md) lists its source and the related archives.
+
 ```bash
 python src/demand/build_model.py
-python src/plot_component_models.py
 matlab -batch "addpath('src'); runSeparateComponentCheck"
 ```
 

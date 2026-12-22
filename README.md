@@ -9,7 +9,9 @@ plan costs and how often supply falls short on two case-study days.
 - [power_model/](power_model/README.md) contains the model and detailed instructions.
 - [data/](data/) holds the NESO inputs and a catalogue of GB electricity data.
 - [src/](src/) contains individual demand, wind, solar, nuclear and thermal generation models.
-- [scripts/](scripts/) contains the Elexon data downloader for those models.
+- [Rolling dispatch and day forecasts](src/controller/README.md) use the component models and dated Elexon operating data in MATLAB.
+- [Data setup](docs/GB_Data_Setup.md) lists the inputs and downloads for both model paths.
+- [Project report](docs/GB_Grid_Project_Report.md) describes the data, methods, results and limits of both model paths.
 
 ## Run the model
 
@@ -27,8 +29,23 @@ Use MATLAB R2020b or later. No toolboxes are required.
 `prepareNESO` combines the three inputs into `power_model/gb_data.csv`.
 Without this file, `main` uses synthetic test data.
 
-`main` takes a few minutes. It prints comparison tables in the Command Window,
+The documented full `main` run took about 13 minutes. It prints comparison tables in the Command Window,
 saves plots in `power_model/figures/` and writes `power_model/results.mat`.
+
+## Run the component and forecast checks
+
+Run the following from the repository root. Rolling dispatch requires
+MATLAB Optimization Toolbox for `linprog`.
+
+```matlab
+addpath('src', 'src/controller')
+runSeparateComponentCheck
+checkPaperDispatch
+checkGeneratorTrip
+runGBDayForecast("2025-12-09")
+```
+
+The forecast uses local Elexon operations data as described in the [data setup guide](docs/GB_Data_Setup.md).
 
 ## Sensitivity checks
 

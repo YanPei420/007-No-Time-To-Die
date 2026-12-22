@@ -5,16 +5,22 @@ from __future__ import annotations
 import csv
 import json
 import random
-import sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from component_data import ROOT, quantile, write_rows
+from statistics import quantiles
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 OUT = HERE / "data"
+
+
+def write_rows(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def load_days():
@@ -60,7 +66,7 @@ def main():
     for day, values in days.items():
         forecast = [x[0] for x in values]
         outturn = [x[1] for x in values]
-        error = [a - f for a, f in values]
+        error = [a - f for f, a in values]
         features.append({"date": day, "month": bucket(day)[0],
                          "weekend": bucket(day)[1],
                          "forecast_energy_gwh": round(sum(forecast) / 2000, 3),
@@ -107,8 +113,8 @@ def main():
               "held_out_2025_days":len(check),
               "train_error_mae_mw":round(sum(map(abs,train_errors))/len(train_errors),1),
               "test_2025_error_mae_mw":round(sum(map(abs,test_errors))/len(test_errors),1),
-              "train_error_p95_abs_mw":round(quantile(list(map(abs,train_errors)),.95),1),
-              "test_2025_error_p95_abs_mw":round(quantile(list(map(abs,test_errors)),.95),1),
+              "train_error_p95_abs_mw":round(quantiles(list(map(abs,train_errors)), n=20, method="inclusive")[-1],1),
+              "test_2025_error_p95_abs_mw":round(quantiles(list(map(abs,test_errors)), n=20, method="inclusive")[-1],1),
               "test_peak_mean_difference_mw":round(sum(r["scenario_mean_peak_mw"]-r["observed_peak_mw"] for r in check)/len(check),1),
               "test_energy_mean_difference_gwh":round(sum(r["scenario_mean_energy_gwh"]-r["observed_energy_gwh"] for r in check)/len(check),2)}
     (OUT / "summary.json").write_text(json.dumps(report,indent=2)+"\n")

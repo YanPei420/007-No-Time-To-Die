@@ -7,10 +7,12 @@ scenario; its probability is not estimated from the aggregate series.
 
 ## Data and reproducibility
 
+Download the FUELHH archives and the DUKES 5.11 workbook first. The
+[data setup guide](../../docs/GB_Data_Setup.md) gives the source paths.
+
 ```bash
 python src/nuclear/extract_station_inventory.py
 python src/nuclear/build_model.py
-python src/plot_component_models.py
 matlab -batch "addpath('src'); runSeparateComponentCheck"
 ```
 

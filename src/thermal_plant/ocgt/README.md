@@ -1,5 +1,8 @@
 # OCGT unit model
 
+Use the checked-in declaration tables for the example. The
+[data setup guide](../../../docs/GB_Data_Setup.md) describes the original data sources.
+
 `simulateOCGTUnit.m` has its own data-backed unit interface. Unlike a sampled
 solar output, an OCGT may remain at zero and respond to an operator command.
 The model requires an explicit initial on/off state. From zero, it enforces the

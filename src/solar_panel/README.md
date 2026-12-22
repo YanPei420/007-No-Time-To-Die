@@ -14,6 +14,9 @@ available series is not the electrical output of an individual panel.
 
 ## Extracted data
 
+Download the NESO Historic Demand CSVs for 2023–25 using the paths in the
+[data setup guide](../../docs/GB_Data_Setup.md).
+
 Run from the repository root:
 
 ```bash
@@ -81,11 +84,6 @@ error distribution.
 
 ## What is currently modelled?
 
-`src/+components/solarPower.m` is a **scenario generator**: it takes the
-historical outturn curve for a chosen day and adds assumed correlated noise.
-Because that curve is already the observed output, it must not be scored as a
-reconstruction or day-ahead forecast. Its 20% error fraction is not calibrated.
-
 `benchmark_reconstruction.py` is the first independent reconstruction
 benchmark. It estimates
 
@@ -129,8 +127,7 @@ evaluation mask). This is an ex-post decomposition, not a forecast: the daily
 multiplier is unknown before the day. It suggests a simple structure for the
 next model: `capacity × seasonal daylight shape × daily weather amplitude`,
 with only a slowly varying within-day correction if supported by forecast
-errors. The current per-period AR(1) noise in `src/+components/solarPower.m`
-has not been validated for realistic solar smoothness.
+errors.
 
 ## Simple stochastic component model
 
@@ -193,9 +190,9 @@ Neither physical model is implemented in this folder.
    expected profile, then model deviations using matched prior-day forecasts
    and estimated outturn. Keep output between zero and capacity, and preserve
    correlation across consecutive daylight periods. This directly supplies the
-   random solar trajectories needed for the balancing-risk study. The full
-   2025 forecast archive is available; the next data step is to select a
-   consistent forecast issue time for *every* day before fitting errors.
+   random solar trajectories needed for the balancing-risk study. The
+   [joint error archive](../joint_forecast_errors/README.md) applies a
+   consistent prior-day issue gate for 2025.
 
 For a directly relevant GB model, Owen Huxley's
 [PV_Live modelling thesis, section 3.2](https://etheses.whiterose.ac.uk/id/eprint/30536/1/Huxley__Owen_170198492__Corrections_%20%282%29.pdf)
@@ -205,14 +202,9 @@ readings and plant metadata; those inputs are not in our extracted national
 series. Sheffield Solar also describes the operational
 [PV_Live service](https://www.solar.sheffield.ac.uk/pvlive/).
 
-**Proposed next modelling step:** extract the same prior-noon issue from the
-2024 and 2025 NESO forecast archives, pair all periods with estimated outturn,
-and test whether a simple bias correction improves the raw forecast on later
-months. Fit the forecast residual's daylight autocorrelation and tail
-distribution for Monte Carlo supply-risk scenarios. The existing 20%
-solar-error parameter in `src/balancingConfig.m` is provisional and should be
-replaced by this fitted distribution before interpreting system reliability
-results.
+The integrated experiment tests daylight forecast-error autocorrelation,
+coverage and sensitivity to heavy tails. Its assumptions and results are
+documented in the [error-model validation](../../power_model/data/error_validation/README.md).
 
 ## References for the report
 

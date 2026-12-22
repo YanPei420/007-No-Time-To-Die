@@ -1,6 +1,7 @@
 # Downloaded source data and API probes stay in the local workspace.
 /data/gb/raw/
 /data/gb/metadata/
+/src/joint_forecast_errors/data/
 
 # Python bytecode is generated locally.
 __pycache__/
