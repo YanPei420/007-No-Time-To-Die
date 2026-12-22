@@ -30,8 +30,9 @@ anyone running it from a fresh copy of the repository, including markers.
    ```matlab
    main
    ```
-   This takes a few minutes. Most of the time goes on the VoLL sensitivity
-   sweep, which repeats the strategy search for four VoLL values.
+   This took about 13 minutes on our machine. Most of the time goes on
+   the strategy search, which the VoLL sensitivity sweep repeats for four
+   VoLL values.
 
 ## What you get
 
@@ -105,9 +106,10 @@ are assumptions specified in `config.m`.
 
 ### Scheduling experiment
 
-The default experiment uses 500 search scenarios and 500 independent
-evaluation scenarios, with fixed seeds 1 and 2. Strategies are compared
-on common evaluation scenarios.
+The default experiment uses 2,000 search scenarios and 500 independent
+evaluation scenarios, with fixed seeds 1 and 2. With 2,000 search scenarios
+the selected plans were the same for search seeds 1 and 3; with 500 they
+were not. Strategies are compared on common evaluation scenarios.
 
 S1 and S2 use a fixed 2 GW / 4 GWh battery. S3 searches over reserve,
 battery size and operating thresholds. S4 also allows nuclear output
@@ -134,6 +136,64 @@ aggregated gas fleet and controlled nuclear flexibility. These choices
 allow the scheduling strategies to be evaluated together. Their
 assumptions and limitations should be assessed against the component
 studies.
+
+## Results
+
+From `main` with the default settings (2,000 search scenarios, 500
+evaluation scenarios, VoLL £6,000/MWh). Costs are in £ thousand per day.
+Every value has a 95% confidence interval over the evaluation scenarios.
+LOLP is the share of half-hours with more than 100 MW unserved; its
+interval treats each scenario day as one sample.
+
+**Winter peak (9 January 2025)**
+
+| Strategy | Plan | Cost | LOLP | EENS (MWh/day) | Curtailment (MWh/day) |
+|---|---|---:|---:|---:|---:|
+| S1 | R 3,965 MW, battery 2 GW / 4 GWh | 61,304 ± 862 | 0.0305 ± 0.0051 | 375 | 90 |
+| S2 | R 4,237 MW, battery 2 GW / 4 GWh | 61,073 ± 695 | 0.0310 ± 0.0043 | 330 | 90 |
+| S3 = S4 | R 6,000 MW, battery 2 GW / 8 GWh, quantiles 0.05 / 0.95 | 59,437 ± 278 | 0.0027 ± 0.0007 | 24 | 43 |
+
+S3 costs 1,867 ± 707 less per day than S1 on the same scenarios. S4
+chooses no nuclear flexibility on this day, so it equals S3.
+
+**Low net demand (25 May 2025)**
+
+| Strategy | Plan | Cost | LOLP | EENS (MWh/day) | Curtailment (MWh/day) |
+|---|---|---:|---:|---:|---:|
+| S1 | R 2,391 MW, battery 2 GW / 4 GWh | 11,129 ± 770 | 0.0173 ± 0.0036 | 439 | 163,664 |
+| S2 | R 4,237 MW, battery 2 GW / 4 GWh | 9,094 ± 148 | 0.0046 ± 0.0012 | 57 | 163,671 |
+| S3 | R 0, battery 8 GW / 48 GWh | 7,851 ± 88 | 0.0000 ± 0.0001 | 0.6 | 140,081 |
+| S4 | R 0, battery 8 GW / 64 GWh, nuclear down to 50% | 5,544 ± 90 | 0.0007 ± 0.0006 | 8 | 81,352 |
+
+S4 costs 2,308 ± 45 less per day than S3, mainly because it curtails
+far less wind and solar.
+
+**Heavy-tailed errors.** Evaluating the same plans with Student-t errors
+(B2) raises EENS: winter S3 from 24 to 57, May S3 from 0.6 to 8 and May
+S4 from 8 to 73 MWh/day. Selecting the plans under B2 instead
+(`runSensitivity`, search seeds 1 and 3) gives the same plans, with one
+exception: for May S4, seed 1 picks a 12 GW / 72 GWh battery. On the
+same scenarios that plan costs 155 ± 48 more per day under B1 and
+27 ± 254 less under B2, which is within its interval. The numbers are in
+[`data/sensitivity/`](data/sensitivity/).
+
+**Validation.** The checks behind these results are documented in
+[`data/error_validation/`](data/error_validation/README.md) (forecast-error
+model), [`data/dispatch_validation/`](data/dispatch_validation/README.md)
+(dispatch physics and cost) and `data/frequency_validation/` (swing-equation
+solver against the exact solution).
+
+## Limitations
+
+- Batteries longer than 8 hours were not searched. On 25 May, S4 chooses
+  the 8-hour maximum (8 GW / 64 GWh), so a longer battery might be cheaper.
+- S4 chooses a nuclear minimum of 50%, the lowest value searched. This is
+  treated as a physical limit of the reactors, not a search setting.
+- Wind forecast errors stay correlated for too long in the model beyond a
+  few hours: at six hours the simulated correlation is 0.837, against
+  0.417 to 0.647 observed by quarter.
+- Simulated solar error intervals are too narrow in autumn: in October to
+  December, 81.7% of daylight periods fall inside the 90% interval.
 
 ## Settings
 
@@ -170,6 +230,15 @@ scenario counts, the search grid, and switches for the extensions.
 | costOfDay.m | System cost per scenario |
 | strategyTheta.m, gridSearch.m | Strategies S1 to S4; our own grid-search optimiser |
 | metrics.m, pairedTest.m, ksNormal.m | LOLP, EENS, confidence intervals, paired t / Wilcoxon, KS test |
-| swingSim.m | Swing equation after a sudden loss, with an ode45 vs ode15s stiffness check |
+| swingSim.m | Swing equation after a sudden loss, with a solver check against the exact solution |
 | validateGasODE.m | Checks the exact gas-lag solution against ode45 |
 | makeSyntheticData.m, dayForecast.m, solarShape.m, clamp.m, myQuantile.m | Helpers |
+
+Run separately (`main` does not call them):
+
+| File | Does |
+|---|---|
+| validateErrorModels.m, loadValidationData.m, plotErrorValidation.m | Held-out check of the forecast-error models (`data/error_validation/`) |
+| validateDispatch.m | Controlled checks of the dispatch and cost (`data/dispatch_validation/`) |
+| validateFrequency.m | Swing-equation solver against the exact solution (`data/frequency_validation/`) |
+| runSensitivity.m | Re-optimises S3 and S4 under Student-t errors (`data/sensitivity/`) |
